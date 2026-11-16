@@ -1,0 +1,1641 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Betterfly — Retribución Flexible, Stay & Life Twin AI</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans para títulos impactantes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            bf: {
+              cream: '#F6F9F2',
+              mint: '#E9F5E3',
+              mintSoft: '#E2F8EC',
+              emerald: '#00E676',
+              emeraldHover: '#00C866',
+              green: '#14B866',
+              forest: '#0D3B26',
+              dark: '#112A1E',
+              airbnb: '#FF5A5F',
+            }
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(17, 42, 30, 0.06)',
+            'card': '0 14px 35px -8px rgba(13, 59, 38, 0.08)',
+            'glow': '0 8px 25px -4px rgba(0, 230, 118, 0.45)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #F6F9F2 0%, #E9F5E3 100%);
+      color: #112A1E;
+      min-height: 100vh;
+    }
+
+    /* Animaciones suaves */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-enter {
+      animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Scrollbar limpio para el chat */
+    .chat-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .chat-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    .chat-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* Typing dots */
+    .typing-dot {
+      animation: typingBounce 1.4s infinite ease-in-out both;
+    }
+    .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+    .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0); }
+      40% { transform: scale(1); }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-bf-emerald selection:text-bf-dark">
+
+  <!-- TOAST / NOTIFICATION BANNER (Reemplazo elegante de alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- =====================================================================
+       PANTALLA 1: INICIO DE SESIÓN (LOGUEO)
+  ====================================================================== -->
+  <section id="view-login" class="min-h-screen flex flex-col justify-between p-4 sm:p-8">
+    <!-- Header minimalista Login -->
+    <header class="max-w-7xl w-full mx-auto flex items-center justify-between py-2">
+      <div class="flex items-center gap-2.5">
+        <span class="font-display font-extrabold italic text-2xl sm:text-3xl tracking-tight text-bf-dark">BETTERFLY</span>
+        <!-- Ícono mariposa minimalista -->
+        <span class="w-8 h-8 rounded-full border-2 border-bf-dark flex items-center justify-center bg-white/80">
+          <svg class="w-4 h-4 text-bf-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 12c-2-4.5-6-6-8-4s-1 6 3 7c-3 1-4 4-2 6s5 0 7-4"/>
+            <path d="M12 12c2-4.5 6-6 8-4s1 6-3 7c3 1 4 4 2 6s-5 0-7-4"/>
+          </svg>
+        </span>
+      </div>
+      <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-bf-forest bg-white/80 backdrop-blur px-3.5 py-1.5 rounded-full border border-bf-forest/10">
+        <span class="w-2 h-2 rounded-full bg-bf-emerald animate-pulse"></span>
+        Plataforma Corporativa
+      </div>
+    </header>
+
+    <!-- Contenedor Central Login -->
+    <main class="max-w-6xl w-full mx-auto my-auto py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <!-- Columna Izquierda: Propuesta de Valor (Estética Imagen 1) -->
+      <div class="lg:col-span-6 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-bf-mintSoft border border-bf-green/25 text-bf-forest px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase">
+          <span>✨ Bienestar que transforma</span>
+        </div>
+
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] tracking-tight text-bf-dark">
+          Tu equipo merece más: retribución flexible, bienestar y beneficios
+        </h1>
+
+        <p class="text-base sm:text-lg text-bf-dark/75 leading-relaxed max-w-xl">
+          Betterfly es la única plataforma que integra retribución flexible, seguros, <strong class="text-bf-forest">Betterfly Stay</strong> y <strong class="text-bf-forest">Life Twin AI</strong> de forma cómoda y personalizable.
+        </p>
+
+        <!-- Mini pills de características -->
+        <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
+          <div class="bg-white/90 rounded-2xl p-3.5 shadow-soft border border-bf-forest/5">
+            <div class="w-8 h-8 rounded-xl bg-bf-mintSoft text-bf-green flex items-center justify-center mb-2">
+              <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+            </div>
+            <p class="text-xs font-bold text-bf-dark">Salud & Hábitos</p>
+            <p class="text-[11px] text-bf-dark/60 mt-0.5">+10.000 pasos</p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3.5 shadow-soft border border-bf-forest/5">
+            <div class="w-8 h-8 rounded-xl bg-rose-50 text-bf-airbnb flex items-center justify-center mb-2">
+              <i data-lucide="home" class="w-4 h-4"></i>
+            </div>
+            <p class="text-xs font-bold text-bf-dark">Betterfly Stay</p>
+            <p class="text-[11px] text-bf-dark/60 mt-0.5">Alianza Airbnb</p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3.5 shadow-soft border border-bf-forest/5">
+            <div class="w-8 h-8 rounded-xl bg-emerald-50 text-bf-forest flex items-center justify-center mb-2">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+            </div>
+            <p class="text-xs font-bold text-bf-dark">Life Twin IA</p>
+            <p class="text-[11px] text-bf-dark/60 mt-0.5">Medicina preventiva</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Tarjeta de Login -->
+      <div class="lg:col-span-6 flex justify-center lg:justify-end">
+        <div class="w-full max-w-md bg-white rounded-3xl p-7 sm:p-9 shadow-card border border-bf-forest/10">
+          <div class="mb-6">
+            <h2 class="font-display font-extrabold text-2xl text-bf-dark">Bienvenido de nuevo</h2>
+            <p class="text-sm text-bf-dark/65 mt-1">Ingresa con tu cuenta corporativa para gestionar tus beneficios.</p>
+          </div>
+
+          <form id="login-form" class="space-y-4" novalidate>
+            <div>
+              <label for="login-email" class="block text-xs font-bold uppercase tracking-wider text-bf-forest mb-1.5">
+                Correo corporativo
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-bf-dark/40">
+                  <i data-lucide="mail" class="w-4 h-4"></i>
+                </span>
+                <input
+                  type="email"
+                  id="login-email"
+                  value="victoria.mendoza@empresa.com"
+                  placeholder="nombre@tuempresa.com"
+                  required
+                  class="w-full pl-10 pr-4 py-3 rounded-2xl bg-bf-cream/70 border border-bf-forest/15 text-sm font-medium text-bf-dark focus:outline-none focus:ring-2 focus:ring-bf-emerald focus:bg-white transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="login-password" class="block text-xs font-bold uppercase tracking-wider text-bf-forest">
+                  Contraseña
+                </label>
+                <button type="button" onclick="fillDemoCredentials()" class="text-xs font-semibold text-bf-green hover:underline">
+                  Usar datos demo
+                </button>
+              </div>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-bf-dark/40">
+                  <i data-lucide="lock" class="w-4 h-4"></i>
+                </span>
+                <input
+                  type="password"
+                  id="login-password"
+                  value="Betterfly2026!"
+                  placeholder="••••••••••••"
+                  required
+                  class="w-full pl-10 pr-11 py-3 rounded-2xl bg-bf-cream/70 border border-bf-forest/15 text-sm font-medium text-bf-dark focus:outline-none focus:ring-2 focus:ring-bf-emerald focus:bg-white transition"
+                />
+                <button
+                  type="button"
+                  id="toggle-password"
+                  aria-label="Mostrar contraseña"
+                  class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-bf-dark/45 hover:text-bf-dark"
+                >
+                  <i data-lucide="eye" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+
+            <div id="login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5">
+              Por favor ingresa un correo electrónico válido y una contraseña.
+            </div>
+
+            <div class="pt-2 space-y-3">
+              <button
+                type="submit"
+                class="w-full py-3.5 px-6 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-sm shadow-soft transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+              >
+                <span>Iniciar sesión</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+
+              <button
+                type="button"
+                onclick="quickDemoLogin()"
+                class="w-full py-3.5 px-6 rounded-full bg-bf-emerald hover:bg-bf-emeraldHover text-bf-dark font-extrabold text-sm shadow-glow transition transform active:scale-[0.99] flex items-center justify-center gap-2"
+              >
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Acceso rápido Demo (Victoria)</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="mt-6 pt-5 border-t border-bf-forest/10 flex items-center justify-between text-xs text-bf-dark/60">
+            <span>Protegido con cifrado médico HIPAA/GDPR</span>
+            <span class="font-bold text-bf-forest">v4.2</span>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="max-w-7xl w-full mx-auto text-center text-xs text-bf-dark/50 py-2">
+      © 2026 Betterfly • Todos los derechos reservados • Bienestar, Retribución Flexible y Prevención
+    </footer>
+  </section>
+
+  <!-- =====================================================================
+       SHELL PRINCIPAL AUTENTICADO (PANTALLAS 2, 3 Y 4)
+  ====================================================================== -->
+  <div id="app-shell" class="hidden min-h-screen flex flex-col">
+    <!-- NAVBAR SUPERIOR -->
+    <header class="sticky top-0 z-40 bg-bf-cream/90 backdrop-blur-md border-b border-bf-forest/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-3">
+        <!-- Logo + Nav links -->
+        <div class="flex items-center gap-6">
+          <button onclick="navigateTo('services')" class="flex items-center gap-2 group focus:outline-none">
+            <span class="font-display font-extrabold italic text-xl sm:text-2xl tracking-tight text-bf-dark">BETTERFLY</span>
+            <span class="w-7 h-7 rounded-full border-2 border-bf-dark flex items-center justify-center bg-white group-hover:bg-bf-emerald transition">
+              <svg class="w-3.5 h-3.5 text-bf-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 12c-2-4.5-6-6-8-4s-1 6 3 7c-3 1-4 4-2 6s5 0 7-4"/>
+                <path d="M12 12c2-4.5 6-6 8-4s1 6-3 7c3 1 4 4 2 6s-5 0-7-4"/>
+              </svg>
+            </span>
+          </button>
+
+          <!-- Tabs de navegación rápida en desktop -->
+          <nav class="hidden md:flex items-center gap-1.5 bg-white/80 p-1 rounded-full border border-bf-forest/10">
+            <button
+              id="nav-btn-services"
+              onclick="navigateTo('services')"
+              class="px-4 py-1.5 rounded-full text-xs font-bold transition bg-bf-dark text-white"
+            >
+              Servicios
+            </button>
+            <button
+              id="nav-btn-stay"
+              onclick="navigateTo('stay')"
+              class="px-4 py-1.5 rounded-full text-xs font-bold transition text-bf-dark/75 hover:text-bf-dark flex items-center gap-1.5"
+            >
+              <span>Betterfly Stay</span>
+              <span class="w-2 h-2 rounded-full bg-bf-airbnb"></span>
+            </button>
+            <button
+              id="nav-btn-lifetwin"
+              onclick="navigateTo('lifetwin')"
+              class="px-4 py-1.5 rounded-full text-xs font-bold transition text-bf-dark/75 hover:text-bf-dark flex items-center gap-1.5"
+            >
+              <span>Life Twin IA</span>
+              <span class="w-2 h-2 rounded-full bg-bf-emerald"></span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Saldo BetterCoins + Perfil + Logout -->
+        <div class="flex items-center gap-2.5 sm:gap-3">
+          <!-- Pill BetterCoins -->
+          <button
+            onclick="navigateTo('stay')"
+            title="Ir a Betterfly Stay para canjear tus BetterCoins"
+            class="flex items-center gap-2 bg-white hover:bg-bf-mintSoft border border-bf-green/30 px-3 sm:px-3.5 py-1.5 rounded-full shadow-sm transition"
+          >
+            <span class="w-5 h-5 rounded-full bg-bf-emerald text-bf-dark font-extrabold text-[11px] flex items-center justify-center">B</span>
+            <span id="header-coins" class="font-display font-extrabold text-xs sm:text-sm text-bf-forest">1,450</span>
+            <span class="hidden sm:inline text-xs font-semibold text-bf-dark/70">BetterCoins</span>
+          </button>
+
+          <!-- Perfil usuario -->
+          <div class="hidden sm:flex items-center gap-2 bg-white/80 border border-bf-forest/10 pl-1.5 pr-3 py-1 rounded-full">
+            <div class="w-7 h-7 rounded-full bg-bf-forest text-bf-emerald font-bold text-xs flex items-center justify-center" id="user-avatar-initials">
+              VM
+            </div>
+            <span id="header-username" class="text-xs font-bold text-bf-dark">Victoria</span>
+          </div>
+
+          <!-- Cerrar sesión -->
+          <button
+            onclick="logout()"
+            title="Cerrar sesión"
+            class="p-2 sm:px-3.5 sm:py-2 rounded-full border border-bf-dark/20 hover:bg-bf-dark hover:text-white text-bf-dark text-xs font-bold transition flex items-center gap-1.5"
+          >
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">Salir</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         PANTALLA 2: PLATAFORMA PRINCIPAL - SERVICIOS DE BETTERFLY
+    ==================================================================== -->
+    <main id="view-services" class="flex-1 view-enter">
+      <!-- HERO SECTION (Estilo Imagen 1) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+        <div class="bg-white/75 backdrop-blur-sm rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-soft border border-bf-forest/10 relative overflow-hidden">
+          <!-- Decoración mariposa difuminada -->
+          <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-bf-emerald/15 blur-3xl pointer-events-none"></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <!-- Texto Hero + Dos Botones Principales Solicitados -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2 bg-bf-mintSoft text-bf-forest px-3.5 py-1.5 rounded-full text-xs font-bold">
+                <span>👋 ¡Qué alegría verte, <span id="hero-username">Victoria</span>!</span>
+              </div>
+
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.1] tracking-tight text-bf-dark">
+                Tu equipo merece más: retribución flexible, bienestar y beneficios
+              </h1>
+
+              <p class="text-sm sm:text-base text-bf-dark/75 leading-relaxed max-w-2xl">
+                Betterfly es la única plataforma que integra retribución flexible, seguros y beneficios de forma cómoda y personalizable. Explora tus herramientas exclusivas:
+              </p>
+
+              <!-- DOS BOTONES DESTACADOS DE ACCESO DIRECTO (CALL TO ACTION PRINCIPALES) -->
+              <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+                <!-- Botón 1: Betterfly Stay -->
+                <button
+                  onclick="navigateTo('stay')"
+                  class="group relative flex items-center justify-between sm:justify-start gap-3.5 px-6 py-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white shadow-card transition transform hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <span class="w-10 h-10 rounded-full bg-white/15 flex items-center justify-center text-bf-emerald group-hover:scale-110 transition">
+                    <i data-lucide="home" class="w-5 h-5"></i>
+                  </span>
+                  <div class="text-left">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-extrabold text-base">Betterfly Stay</span>
+                      <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-bf-airbnb text-white">Alianza Airbnb</span>
+                    </div>
+                    <span class="block text-xs text-white/75">Canjea tus hábitos por estadías</span>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="w-5 h-5 text-bf-emerald ml-1"></i>
+                </button>
+
+                <!-- Botón 2: Betterfly Life Twin -->
+                <button
+                  onclick="navigateTo('lifetwin')"
+                  class="group relative flex items-center justify-between sm:justify-start gap-3.5 px-6 py-4 rounded-full bg-bf-emerald hover:bg-bf-emeraldHover text-bf-dark shadow-glow transition transform hover:-translate-y-0.5 active:translate-y-0"
+                >
+                  <span class="w-10 h-10 rounded-full bg-bf-dark text-bf-emerald flex items-center justify-center group-hover:scale-110 transition">
+                    <i data-lucide="stethoscope" class="w-5 h-5"></i>
+                  </span>
+                  <div class="text-left">
+                    <div class="flex items-center gap-2">
+                      <span class="font-display font-extrabold text-base">Betterfly Life Twin</span>
+                      <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-bf-dark text-bf-emerald">IA Medicina</span>
+                    </div>
+                    <span class="block text-xs text-bf-dark/80 font-medium">Chat con IA especializada en salud</span>
+                  </div>
+                  <i data-lucide="arrow-up-right" class="w-5 h-5 text-bf-dark ml-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tarjeta Virtual Resumen (Inspirada en el teléfono de la Imagen 1) -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="w-full max-w-sm bg-white rounded-[2rem] p-6 shadow-card border border-bf-forest/10 relative animate-float">
+                <div class="flex items-center justify-between mb-4">
+                  <div>
+                    <p class="text-xs font-semibold text-bf-dark/55">Resumen de consumo y ahorro</p>
+                    <p class="text-sm font-extrabold text-bf-forest">Periodo activo 2026</p>
+                  </div>
+                  <span class="w-9 h-9 rounded-2xl bg-bf-mintSoft text-bf-green flex items-center justify-center">
+                    <i data-lucide="credit-card" class="w-5 h-5"></i>
+                  </span>
+                </div>
+
+                <!-- Tarjeta Virtual Banner -->
+                <div class="rounded-2xl bg-gradient-to-br from-bf-dark via-bf-forest to-[#185B3C] p-5 text-white mb-4 shadow-md">
+                  <div class="flex items-center justify-between text-xs text-white/75 mb-4">
+                    <span class="font-display italic font-extrabold tracking-wider text-white">BETTERFLY CARD</span>
+                    <span>Próxima recarga: 28/11/2026</span>
+                  </div>
+                  <div class="flex items-end justify-between">
+                    <div>
+                      <p class="text-[11px] uppercase tracking-wider text-bf-emerald font-bold">Saldo Total Disponible</p>
+                      <p class="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">393,18 €</p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-bold">Activa</span>
+                  </div>
+                </div>
+
+                <!-- Saldos Restaurante y Transporte (Exactos de Imagen 1) -->
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="rounded-2xl bg-bf-cream p-3.5 border border-bf-forest/10">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
+                        <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
+                      </span>
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-bf-dark/40"></i>
+                    </div>
+                    <p class="font-display font-extrabold text-lg text-bf-dark">238,30 €</p>
+                    <p class="text-xs font-medium text-bf-dark/65">Saldo restaurante</p>
+                  </div>
+
+                  <div class="rounded-2xl bg-bf-cream p-3.5 border border-bf-forest/10">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="w-7 h-7 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
+                        <i data-lucide="bus" class="w-3.5 h-3.5"></i>
+                      </span>
+                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-bf-dark/40"></i>
+                    </div>
+                    <p class="font-display font-extrabold text-lg text-bf-dark">154,88 €</p>
+                    <p class="text-xs font-medium text-bf-dark/65">Saldo transporte</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECCIÓN: ENRIQUECE TU ESTRATEGIA DE BENEFICIOS CON BETTERFLY (Imagen 2) -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-bf-dark tracking-tight">
+            Enriquece tu estrategia de beneficios con Betterfly
+          </h2>
+          <p class="text-sm sm:text-base text-bf-dark/70 mt-2">
+            Todo tu ecosistema de salud física, mental, gamificación y recompensas conectado en un solo lugar.
+          </p>
+        </div>
+
+        <!-- 3 Tarjetas Principales (Bienestar, Gamificación, Recompensas) -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Tarjeta 1: Bienestar (Savia, Headspace, Busuu) -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <div class="bg-bf-cream rounded-2xl p-4 mb-6 border border-bf-forest/5 space-y-2.5">
+                <div class="flex items-center justify-between bg-bf-dark text-white px-3.5 py-2 rounded-xl">
+                  <span class="text-xs font-bold">¡Disfruta de tus beneficios!</span>
+                  <span class="w-5 h-5 rounded-full bg-bf-emerald text-bf-dark flex items-center justify-center">
+                    <i data-lucide="arrow-up-right" class="w-3 h-3"></i>
+                  </span>
+                </div>
+
+                <!-- Savia -->
+                <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl shadow-sm">
+                  <div class="w-9 h-9 rounded-full bg-pink-500 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="heart-handshake" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs font-extrabold text-bf-dark">Savia</p>
+                    <p class="text-[11px] text-bf-dark/65 truncate">Consultas médicas online 24/7</p>
+                  </div>
+                  <button onclick="navigateTo('lifetwin')" class="text-[11px] font-bold text-bf-green hover:underline">Abrir</button>
+                </div>
+
+                <!-- Headspace -->
+                <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl shadow-sm">
+                  <div class="w-9 h-9 rounded-full bg-orange-500 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="sun" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs font-extrabold text-bf-dark">Headspace</p>
+                    <p class="text-[11px] text-bf-dark/65 truncate">Medita y mejora tu bienestar mental</p>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-bf-mintSoft text-bf-forest">Activo</span>
+                </div>
+
+                <!-- Busuu -->
+                <div class="flex items-center gap-3 bg-white p-2.5 rounded-xl shadow-sm">
+                  <div class="w-9 h-9 rounded-full bg-blue-500 text-white flex items-center justify-center shrink-0">
+                    <i data-lucide="languages" class="w-4 h-4"></i>
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs font-extrabold text-bf-dark">Busuu</p>
+                    <p class="text-[11px] text-bf-dark/65 truncate">Domina un idioma a tu ritmo</p>
+                  </div>
+                  <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-bf-mintSoft text-bf-forest">Activo</span>
+                </div>
+              </div>
+
+              <h3 class="font-display font-extrabold text-2xl text-bf-dark mb-2">Bienestar</h3>
+              <p class="text-sm text-bf-dark/70 leading-relaxed">
+                Promueve la salud física, mental y financiera de tu equipo, mejorando así su bienestar integral cada día.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tarjeta 2: Gamificación -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <div class="bg-gradient-to-b from-bf-cream to-bf-mintSoft/60 rounded-2xl p-5 mb-6 border border-bf-forest/5 flex flex-col items-center justify-center min-h-[228px] relative overflow-hidden">
+                <!-- Recorrido gamificado visual -->
+                <div class="w-full max-w-[220px] space-y-3 relative z-10">
+                  <div class="flex items-center justify-between bg-white px-3 py-2 rounded-2xl shadow-sm border border-bf-green/20">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-full bg-bf-emerald text-bf-dark font-extrabold text-xs flex items-center justify-center">1</span>
+                      <span class="text-xs font-bold text-bf-dark">Meta 10,000 pasos</span>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-bf-green">+250 BC</span>
+                  </div>
+
+                  <div class="flex justify-center">
+                    <div class="h-4 border-l-2 border-dashed border-bf-green"></div>
+                  </div>
+
+                  <div class="flex items-center justify-between bg-white px-3 py-2 rounded-2xl shadow-sm border border-bf-green/20">
+                    <div class="flex items-center gap-2">
+                      <span class="w-7 h-7 rounded-full bg-bf-forest text-white font-extrabold text-xs flex items-center justify-center">2</span>
+                      <span class="text-xs font-bold text-bf-dark">Sesión Mindfulness</span>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-bf-green">+150 BC</span>
+                  </div>
+
+                  <div class="flex justify-center">
+                    <div class="h-4 border-l-2 border-dashed border-bf-green"></div>
+                  </div>
+
+                  <div class="flex items-center justify-between bg-bf-dark text-white px-3 py-2 rounded-2xl shadow-sm">
+                    <div class="flex items-center gap-2">
+                      <i data-lucide="trophy" class="w-4 h-4 text-bf-emerald"></i>
+                      <span class="text-xs font-bold">Nivel Oro Desbloqueado</span>
+                    </div>
+                    <span class="text-[10px] font-extrabold text-bf-emerald">20% Stay</span>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="font-display font-extrabold text-2xl text-bf-dark mb-2">Gamificación</h3>
+              <p class="text-sm text-bf-dark/70 leading-relaxed">
+                Fomenta el uso de los beneficios con un recorrido gamificado que premia los hábitos saludables con BetterCoins.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tarjeta 3: Recompensas -->
+          <div class="bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <div class="bg-bf-cream rounded-2xl p-5 mb-6 border border-bf-forest/5 flex flex-col items-center justify-center text-center min-h-[228px] relative">
+                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[11px] font-extrabold">%</span>
+                <p class="font-display font-extrabold text-base text-bf-dark mb-3">
+                  ¡Tienes un 10% de descuento en Nike!
+                </p>
+                <div class="w-16 h-16 rounded-full bg-white shadow-md border-4 border-bf-emerald flex items-center justify-center mb-4">
+                  <span class="font-display italic font-black text-sm tracking-tighter text-bf-dark">NIKE</span>
+                </div>
+                <button
+                  onclick="showToast('¡Cupón NIKE-BFLY10 copiado! Válido en tienda online.', 'success')"
+                  class="w-full max-w-[200px] py-2.5 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white text-xs font-bold transition"
+                >
+                  Canjear ahora
+                </button>
+              </div>
+
+              <h3 class="font-display font-extrabold text-2xl text-bf-dark mb-2">Recompensas</h3>
+              <p class="text-sm text-bf-dark/70 leading-relaxed">
+                Incentiva a tu equipo a ganar recompensas exclusivas mientras adoptan nuevos hábitos y avanzan en su bienestar.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETAS INTERACTIVAS DE ACCESO DIRECTO A BETTERFLY STAY Y LIFE TWIN -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card Acceso Betterfly Stay -->
+          <div class="bg-gradient-to-br from-white to-bf-mintSoft/70 rounded-3xl p-7 shadow-card border border-bf-green/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 text-bf-airbnb text-xs font-extrabold">
+                <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                <span>Alianza Oficial Betterfly x Airbnb</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-bf-forest">Betterfly Stay</h3>
+              <p class="text-sm text-bf-dark/75">
+                Convierte tus pasos y hábitos saludables en BetterCoins y desbloquea hasta un 20% OFF en estadías en Airbnb.
+              </p>
+            </div>
+            <button
+              onclick="navigateTo('stay')"
+              class="shrink-0 px-5 py-3.5 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 shadow-soft"
+            >
+              <span>Explorar Stay</span>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-bf-emerald"></i>
+            </button>
+          </div>
+
+          <!-- Card Acceso Betterfly Life Twin -->
+          <div class="bg-gradient-to-br from-white to-emerald-50 rounded-3xl p-7 shadow-card border border-bf-emerald/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-xs font-extrabold">
+                <i data-lucide="bot" class="w-3.5 h-3.5 text-bf-green"></i>
+                <span>IA Especializada en Medicina</span>
+              </div>
+              <h3 class="font-display font-extrabold text-2xl text-bf-forest">Betterfly Life Twin</h3>
+              <p class="text-sm text-bf-dark/75">
+                Tu gemelo digital de bienestar con IA médica que aprende de tus hábitos para anticiparse a tus necesidades de salud.
+              </p>
+            </div>
+            <button
+              onclick="navigateTo('lifetwin')"
+              class="shrink-0 px-5 py-3.5 rounded-full bg-bf-emerald hover:bg-bf-emeraldHover text-bf-dark font-extrabold text-xs sm:text-sm transition flex items-center gap-2 shadow-glow"
+            >
+              <span>Chatear con IA</span>
+              <i data-lucide="message-square-heart" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ===================================================================
+         PANTALLA 3: VISTA DE BETTERFLY STAY (ALIANZA BETTERFLY X AIRBNB)
+    ==================================================================== -->
+    <main id="view-stay" class="hidden flex-1 view-enter">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+        <!-- Barra superior de regreso -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <button
+            onclick="navigateTo('services')"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-bf-dark hover:text-white text-bf-dark text-xs font-bold border border-bf-forest/15 shadow-sm transition"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Volver a Servicios</span>
+          </button>
+
+          <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-bf-forest/10 shadow-sm">
+            <span class="font-display font-extrabold text-sm text-bf-forest">Betterfly</span>
+            <span class="text-xs font-bold text-bf-dark/40">×</span>
+            <span class="font-display font-extrabold text-sm text-bf-airbnb flex items-center gap-1">
+              <i data-lucide="home" class="w-4 h-4"></i> Airbnb
+            </span>
+          </div>
+        </div>
+
+        <!-- Encabezado BETTERFLY STAY (Estilo Imagen 3) -->
+        <div class="bg-white rounded-[2rem] p-6 sm:p-10 shadow-card border border-bf-forest/10">
+          <div class="text-center max-w-3xl mx-auto mb-8">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-xs font-extrabold uppercase tracking-wider mb-2">
+              Alianza Estratégica de Bienestar
+            </span>
+            <h1 class="font-display italic font-black text-3xl sm:text-5xl text-bf-forest tracking-tight">
+              BETTERFLY STAY
+            </h1>
+            <p class="text-sm sm:text-base text-bf-dark/70 mt-2">
+              Transforma tus hábitos saludables diarios en BetterCoins y desbloquea descuentos exclusivos en alojamientos de Airbnb alrededor del mundo.
+            </p>
+          </div>
+
+          <!-- VISUALIZACIÓN INTERACTIVA DE LOS 3 PASOS (Imagen 3) -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+            <!-- PASO 1: HÁBITOS SALUDABLES (Simulador interactivo) -->
+            <div class="bg-bf-cream rounded-3xl p-6 border border-bf-forest/10 flex flex-col justify-between relative">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-bf-dark text-white text-xs font-extrabold">PASO 1: HÁBITOS SALUDABLES</span>
+                  <span class="w-8 h-8 rounded-full bg-bf-emerald/25 text-bf-forest flex items-center justify-center">
+                    <i data-lucide="footprints" class="w-4 h-4"></i>
+                  </span>
+                </div>
+
+                <!-- Tarjeta visual estilo app móvil -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-bf-forest/5 mb-4">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-bf-dark/60">Registro diario Betterfly App</span>
+                    <span class="text-xs font-extrabold text-bf-green flex items-center gap-1">
+                      <i data-lucide="activity" class="w-3.5 h-3.5"></i> Activo
+                    </span>
+                  </div>
+                  <div class="flex items-baseline gap-2">
+                    <span id="stay-steps-count" class="font-display font-extrabold text-3xl text-bf-forest">10,450</span>
+                    <span class="text-xs font-bold text-bf-dark/60">pasos hoy</span>
+                  </div>
+                  <div class="mt-3 flex flex-wrap gap-1.5">
+                    <span class="text-[11px] bg-bf-mintSoft text-bf-forest font-semibold px-2.5 py-0.5 rounded-full">❤️ Ritmo óptimo</span>
+                    <span class="text-[11px] bg-emerald-50 text-bf-green font-semibold px-2.5 py-0.5 rounded-full">🧠 +15m Mindful</span>
+                  </div>
+                </div>
+
+                <p class="text-xs text-bf-dark/75 mb-4">
+                  <strong>1. Mantén tus hábitos diarios:</strong> Registra tus pasos o actividad física para sumar BetterCoins al instante.
+                </p>
+              </div>
+
+              <!-- Botones interactivos para sumar hábitos -->
+              <div class="space-y-2 pt-2">
+                <button
+                  onclick="addHealthyHabit(2500, 150, '¡+2,500 pasos registrados! Sumaste +150 BetterCoins')"
+                  class="w-full py-2.5 px-4 rounded-full bg-bf-emerald hover:bg-bf-emeraldHover text-bf-dark font-extrabold text-xs transition flex items-center justify-center gap-2 shadow-sm"
+                >
+                  <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                  <span>Registrar +2,500 pasos (+150 BC)</span>
+                </button>
+                <button
+                  onclick="addHealthyHabit(1000, 100, '¡Sesión de meditación completada! Sumaste +100 BetterCoins')"
+                  class="w-full py-2 px-4 rounded-full bg-white hover:bg-bf-mintSoft text-bf-forest border border-bf-forest/15 font-bold text-xs transition flex items-center justify-center gap-2"
+                >
+                  <i data-lucide="sparkles" class="w-3.5 h-3.5 text-bf-green"></i>
+                  <span>Registrar hábito mental (+100 BC)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- PASO 2: GANA Y ACUMULA -->
+            <div class="bg-bf-cream rounded-3xl p-6 border border-bf-forest/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-bf-dark text-white text-xs font-extrabold">PASO 2: GANA Y ACUMULA</span>
+                  <span class="w-8 h-8 rounded-full bg-bf-emerald/25 text-bf-forest flex items-center justify-center">
+                    <i data-lucide="coins" class="w-4 h-4"></i>
+                  </span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-bf-forest/5 mb-4">
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-xs font-bold text-bf-forest">¡Felicidades! Saldo actual:</span>
+                    <span class="px-2 py-0.5 rounded-full bg-bf-emerald text-bf-dark text-[10px] font-extrabold">+BETTERCOINS = EXTRA</span>
+                  </div>
+                  <div class="flex items-baseline gap-2 my-2">
+                    <span id="stay-coins-display" class="font-display font-extrabold text-3xl text-bf-dark">1,450</span>
+                    <span class="text-xs font-bold text-bf-green">BetterCoins</span>
+                  </div>
+
+                  <!-- Barra de progreso dinámica hacia 2,000 BC -->
+                  <div class="space-y-1.5 mt-3">
+                    <div class="flex justify-between text-[11px] font-bold">
+                      <span class="text-bf-dark/70">Progreso meta 20% OFF</span>
+                      <span id="stay-progress-label" class="text-bf-forest">72% (Meta: 2,000 BC)</span>
+                    </div>
+                    <div class="w-full h-3 bg-bf-cream rounded-full overflow-hidden border border-bf-forest/10">
+                      <div
+                        id="stay-progress-bar"
+                        class="h-full bg-gradient-to-r from-bf-green to-bf-emerald rounded-full transition-all duration-500"
+                        style="width: 72.5%"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="text-xs text-bf-dark/75">
+                  <strong>2. Acumula BetterCoins:</strong> Mientras más constante seas con tus hábitos, mayor porcentaje de descuento desbloqueas automáticamente.
+                </p>
+              </div>
+
+              <div class="mt-4 bg-bf-mintSoft/80 rounded-2xl p-3 border border-bf-green/20 flex items-center justify-between">
+                <span class="text-xs font-bold text-bf-forest">Nivel de Descuento Actual:</span>
+                <span id="stay-discount-badge" class="px-3 py-1 rounded-full bg-bf-forest text-bf-emerald font-display font-extrabold text-xs">
+                  15% OFF Activo
+                </span>
+              </div>
+            </div>
+
+            <!-- PASO 3: TU DESCANSO EN AIRBNB -->
+            <div class="bg-bf-cream rounded-3xl p-6 border border-bf-forest/10 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full bg-bf-dark text-white text-xs font-extrabold">PASO 3: DESCANSO EN AIRBNB</span>
+                  <span class="w-8 h-8 rounded-full bg-rose-100 text-bf-airbnb flex items-center justify-center">
+                    <i data-lucide="palmtree" class="w-4 h-4"></i>
+                  </span>
+                </div>
+
+                <div class="bg-gradient-to-br from-bf-forest to-bf-dark text-white rounded-2xl p-4 shadow-sm mb-4 relative overflow-hidden">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-bf-emerald">Betterfly Stay × Airbnb</span>
+                    <span class="px-2 py-0.5 rounded-full bg-bf-airbnb text-white text-[10px] font-extrabold">VERIFICADO</span>
+                  </div>
+                  <p id="stay-unlock-title" class="font-display font-extrabold text-xl text-white">
+                    ¡20% OFF DESBLOQUEADO!
+                  </p>
+                  <p class="text-xs text-white/75 mt-1">
+                    Listo para aplicar en cabañas, playa o escapadas de bienestar.
+                  </p>
+                  <div id="redeemed-coupon-box" class="hidden mt-3 bg-white/15 backdrop-blur rounded-xl p-2.5 border border-bf-emerald/40 flex items-center justify-between">
+                    <div>
+                      <p class="text-[10px] uppercase text-bf-emerald font-bold">Tu Código Airbnb</p>
+                      <p id="redeemed-coupon-code" class="font-mono font-extrabold text-sm tracking-wider">BFLY-STAY20-948</p>
+                    </div>
+                    <button
+                      onclick="copyCouponCode()"
+                      class="px-2.5 py-1 rounded-lg bg-bf-emerald text-bf-dark text-[11px] font-extrabold hover:bg-white transition"
+                    >
+                      Copiar
+                    </button>
+                  </div>
+                </div>
+
+                <p class="text-xs text-bf-dark/75">
+                  <strong>3. Canjea descuentos en Airbnb:</strong> Elige un alojamiento aliado abajo y genera tu código de estadía canjeada al instante.
+                </p>
+              </div>
+
+              <div class="mt-4">
+                <a
+                  href="#stay-catalog"
+                  class="w-full py-2.5 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs transition flex items-center justify-center gap-2"
+                >
+                  <span>Ver alojamientos disponibles</span>
+                  <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-bf-emerald"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CATÁLOGO DE ALOJAMIENTOS AIRBNB PARA CANJEAR CON UN CLIC -->
+        <div id="stay-catalog" class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h2 class="font-display font-extrabold text-2xl text-bf-dark">Alojamientos destacados Betterfly Stay</h2>
+              <p class="text-xs sm:text-sm text-bf-dark/65">Canjea tus BetterCoins por un cupón directo aplicable en Airbnb.</p>
+            </div>
+            <span class="text-xs font-bold text-bf-forest bg-white px-3.5 py-1.5 rounded-full border border-bf-forest/10 self-start">
+              Incluye seguro de viaje Betterfly
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Alojamiento 1 -->
+            <div class="bg-white rounded-3xl overflow-hidden shadow-card border border-bf-forest/10 flex flex-col justify-between">
+              <div>
+                <div class="h-44 bg-gradient-to-br from-emerald-800 via-bf-forest to-teal-900 p-5 flex flex-col justify-between text-white relative">
+                  <div class="flex justify-between items-start">
+                    <span class="px-3 py-1 rounded-full bg-bf-emerald text-bf-dark text-xs font-extrabold">20% OFF</span>
+                    <span class="px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-xs font-bold">★ 4.96</span>
+                  </div>
+                  <div>
+                    <p class="text-xs text-bf-emerald font-bold uppercase">Escapada Naturaleza</p>
+                    <h3 class="font-display font-extrabold text-lg">Cabaña Bosque & Spa Privado</h3>
+                  </div>
+                </div>
+                <div class="p-5 space-y-2">
+                  <p class="text-xs text-bf-dark/65 flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-bf-green"></i> Sierra de Guadarrama • 2 huéspedes
+                  </p>
+                  <div class="flex items-baseline justify-between pt-2">
+                    <div>
+                      <span class="text-xs line-through text-bf-dark/40">180 € / noche</span>
+                      <p class="font-display font-extrabold text-xl text-bf-dark">144 € <span class="text-xs font-normal text-bf-dark/60">/ noche</span></p>
+                    </div>
+                    <span class="text-xs font-extrabold text-bf-forest bg-bf-mintSoft px-2.5 py-1 rounded-lg">500 BC</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-5 pb-5">
+                <button
+                  onclick="redeemStay('Cabaña Bosque & Spa Privado', 500, 'BFLY-BOSQUE20')"
+                  class="w-full py-3 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs transition flex items-center justify-center gap-2"
+                >
+                  <i data-lucide="ticket" class="w-4 h-4 text-bf-emerald"></i>
+                  <span>Canjear Estadía (500 BC)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Alojamiento 2 -->
+            <div class="bg-white rounded-3xl overflow-hidden shadow-card border border-bf-forest/10 flex flex-col justify-between">
+              <div>
+                <div class="h-44 bg-gradient-to-br from-sky-800 via-cyan-900 to-bf-forest p-5 flex flex-col justify-between text-white relative">
+                  <div class="flex justify-between items-start">
+                    <span class="px-3 py-1 rounded-full bg-bf-emerald text-bf-dark text-xs font-extrabold">20% OFF</span>
+                    <span class="px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-xs font-bold">★ 4.92</span>
+                  </div>
+                  <div>
+                    <p class="text-xs text-bf-emerald font-bold uppercase">Desconexión Costera</p>
+                    <h3 class="font-display font-extrabold text-lg">Villa Vista al Mar & Yoga Deck</h3>
+                  </div>
+                </div>
+                <div class="p-5 space-y-2">
+                  <p class="text-xs text-bf-dark/65 flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-bf-green"></i> Costa Brava • 4 huéspedes
+                  </p>
+                  <div class="flex items-baseline justify-between pt-2">
+                    <div>
+                      <span class="text-xs line-through text-bf-dark/40">220 € / noche</span>
+                      <p class="font-display font-extrabold text-xl text-bf-dark">176 € <span class="text-xs font-normal text-bf-dark/60">/ noche</span></p>
+                    </div>
+                    <span class="text-xs font-extrabold text-bf-forest bg-bf-mintSoft px-2.5 py-1 rounded-lg">700 BC</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-5 pb-5">
+                <button
+                  onclick="redeemStay('Villa Vista al Mar & Yoga Deck', 700, 'BFLY-COSTA20')"
+                  class="w-full py-3 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs transition flex items-center justify-center gap-2"
+                >
+                  <i data-lucide="ticket" class="w-4 h-4 text-bf-emerald"></i>
+                  <span>Canjear Estadía (700 BC)</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Alojamiento 3 -->
+            <div class="bg-white rounded-3xl overflow-hidden shadow-card border border-bf-forest/10 flex flex-col justify-between">
+              <div>
+                <div class="h-44 bg-gradient-to-br from-amber-800 via-stone-800 to-bf-dark p-5 flex flex-col justify-between text-white relative">
+                  <div class="flex justify-between items-start">
+                    <span class="px-3 py-1 rounded-full bg-bf-emerald text-bf-dark text-xs font-extrabold">15% OFF</span>
+                    <span class="px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-xs font-bold">★ 4.98</span>
+                  </div>
+                  <div>
+                    <p class="text-xs text-bf-emerald font-bold uppercase">Retiro Rural</p>
+                    <h3 class="font-display font-extrabold text-lg">Eco-Lodge Viñedos & Termas</h3>
+                  </div>
+                </div>
+                <div class="p-5 space-y-2">
+                  <p class="text-xs text-bf-dark/65 flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-bf-green"></i> La Rioja • 2 huéspedes
+                  </p>
+                  <div class="flex items-baseline justify-between pt-2">
+                    <div>
+                      <span class="text-xs line-through text-bf-dark/40">150 € / noche</span>
+                      <p class="font-display font-extrabold text-xl text-bf-dark">127 € <span class="text-xs font-normal text-bf-dark/60">/ noche</span></p>
+                    </div>
+                    <span class="text-xs font-extrabold text-bf-forest bg-bf-mintSoft px-2.5 py-1 rounded-lg">400 BC</span>
+                  </div>
+                </div>
+              </div>
+              <div class="px-5 pb-5">
+                <button
+                  onclick="redeemStay('Eco-Lodge Viñedos & Termas', 400, 'BFLY-TERMAS15')"
+                  class="w-full py-3 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs transition flex items-center justify-center gap-2"
+                >
+                  <i data-lucide="ticket" class="w-4 h-4 text-bf-emerald"></i>
+                  <span>Canjear Estadía (400 BC)</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ===================================================================
+         PANTALLA 4: BETTERFLY LIFE TWIN (CHAT CON IA ESPECIALIZADA EN MEDICINA)
+    ==================================================================== -->
+    <main id="view-lifetwin" class="hidden flex-1 view-enter">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+        <!-- Barra superior regreso -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <button
+            onclick="navigateTo('services')"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-bf-dark hover:text-white text-bf-dark text-xs font-bold border border-bf-forest/15 shadow-sm transition"
+          >
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+            <span>Volver a Servicios</span>
+          </button>
+
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bf-mintSoft border border-bf-green/30 text-bf-forest text-xs font-extrabold">
+            <span class="w-2 h-2 rounded-full bg-bf-green animate-ping"></span>
+            <span>IA Médica Preventiva • Conectada a Savia</span>
+          </div>
+        </div>
+
+        <!-- Grid Principal: Izquierda (Concepto Imagen 4) + Derecha (Chat IA Médica en Tiempo Real) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- COLUMNA IZQUIERDA: PILARES DE BETTERFLY LIFE TWIN (Imagen 4) -->
+          <div class="lg:col-span-5 bg-white rounded-[2rem] p-6 sm:p-7 shadow-card border border-bf-forest/10 space-y-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-xs font-extrabold mb-2">
+                Gemelo Digital de Bienestar con IA
+              </span>
+              <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-bf-dark tracking-tight">
+                Betterfly <span class="italic text-bf-green">Life Twin</span>
+              </h1>
+              <p class="text-sm text-bf-dark/75 mt-2 leading-relaxed">
+                Un gemelo digital de bienestar con IA especializada en medicina preventiva que aprende de los objetivos, hábitos y uso de beneficios del colaborador para anticiparse a sus necesidades.
+              </p>
+            </div>
+
+            <!-- ¿Qué lo hace diferente? (4 pasos de la Imagen 4) -->
+            <div class="bg-bf-cream rounded-2xl p-4 border border-bf-forest/10 space-y-3">
+              <div class="inline-block px-3 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-xs font-extrabold">
+                ¿Qué lo hace diferente?
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5">
+                <div class="bg-white p-3 rounded-xl border border-bf-forest/5 flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-bf-mintSoft text-bf-green flex items-center justify-center shrink-0">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-xs font-bold text-bf-dark leading-tight">1. Aprende de ti</span>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-bf-forest/5 flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-bf-mintSoft text-bf-green flex items-center justify-center shrink-0">
+                    <i data-lucide="calendar-check" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-xs font-bold text-bf-dark leading-tight">2. Anticipa necesidades</span>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-bf-forest/5 flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-bf-mintSoft text-bf-green flex items-center justify-center shrink-0">
+                    <i data-lucide="gift" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-xs font-bold text-bf-dark leading-tight">3. Activa beneficios</span>
+                </div>
+                <div class="bg-white p-3 rounded-xl border border-bf-forest/5 flex items-center gap-2.5">
+                  <span class="w-8 h-8 rounded-lg bg-bf-mintSoft text-bf-green flex items-center justify-center shrink-0">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                  </span>
+                  <span class="text-xs font-bold text-bf-dark leading-tight">4. Ajusta tu plan</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Principales beneficios (3 pilares de la Imagen 4) -->
+            <div class="space-y-3">
+              <div class="inline-block px-3 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-xs font-extrabold">
+                Principales beneficios
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-2.5">
+                <div class="bg-bf-mintSoft/50 p-3.5 rounded-2xl border border-bf-green/15 flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-full bg-white text-bf-green flex items-center justify-center shrink-0 shadow-sm">
+                    <i data-lucide="target" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h4 class="text-xs font-extrabold text-bf-dark">Bienestar personalizado</h4>
+                    <p class="text-[11px] text-bf-dark/70 mt-0.5">Recomendaciones médicas y de hábitos según tus metas y biometría.</p>
+                  </div>
+                </div>
+
+                <div class="bg-bf-mintSoft/50 p-3.5 rounded-2xl border border-bf-green/15 flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-full bg-white text-bf-green flex items-center justify-center shrink-0 shadow-sm">
+                    <i data-lucide="zap" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h4 class="text-xs font-extrabold text-bf-dark">Experiencia proactiva</h4>
+                    <p class="text-[11px] text-bf-dark/70 mt-0.5">Te sugiere acciones preventivas y consultas en el momento ideal.</p>
+                  </div>
+                </div>
+
+                <div class="bg-bf-mintSoft/50 p-3.5 rounded-2xl border border-bf-green/15 flex items-start gap-3">
+                  <span class="w-8 h-8 rounded-full bg-white text-bf-green flex items-center justify-center shrink-0 shadow-sm">
+                    <i data-lucide="sprout" class="w-4 h-4"></i>
+                  </span>
+                  <div>
+                    <h4 class="text-xs font-extrabold text-bf-dark">Mayor impacto</h4>
+                    <p class="text-[11px] text-bf-dark/70 mt-0.5">Promueve hábitos sostenibles y bienestar integral (físico, mental y financiero).</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: CHAT INTERACTIVO CON IA ESPECIALIZADA EN MEDICINA -->
+          <div class="lg:col-span-7 bg-white rounded-[2rem] shadow-card border border-bf-forest/10 flex flex-col h-[640px] sm:h-[680px] overflow-hidden">
+            <!-- Header del Chat con Avatar del Robot Verde/Blanco (Imagen 4) -->
+            <div class="bg-gradient-to-r from-bf-forest to-bf-dark text-white px-5 py-4 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <!-- Avatar Robot Amigable Betterfly Life Twin -->
+                <div class="relative">
+                  <div class="w-12 h-12 rounded-2xl bg-white p-1.5 shadow-md flex items-center justify-center">
+                    <svg viewBox="0 0 64 64" class="w-full h-full">
+                      <!-- Cabeza robot -->
+                      <rect x="10" y="14" width="44" height="34" rx="16" fill="#F6F9F2" stroke="#0D3B26" stroke-width="3"/>
+                      <!-- Visor verde oscuro -->
+                      <rect x="16" y="20" width="32" height="20" rx="10" fill="#0D3B26"/>
+                      <!-- Ojos felices curvos -->
+                      <path d="M22 30 Q25 26 28 30" stroke="#00E676" stroke-width="3" stroke-linecap="round" fill="none"/>
+                      <path d="M36 30 Q39 26 42 30" stroke="#00E676" stroke-width="3" stroke-linecap="round" fill="none"/>
+                      <!-- Orejas/Antenas -->
+                      <rect x="5" y="25" width="5" height="12" rx="2.5" fill="#00E676"/>
+                      <rect x="54" y="25" width="5" height="12" rx="2.5" fill="#00E676"/>
+                      <!-- Corazón bienestar -->
+                      <path d="M32 58 C32 58 24 52 24 48 A4 4 0 0 1 32 46 A4 4 0 0 1 40 48 C40 52 32 58 32 58 Z" fill="#00E676"/>
+                    </svg>
+                  </div>
+                  <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-bf-emerald border-2 border-bf-dark"></span>
+                </div>
+
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h2 class="font-display font-extrabold text-base sm:text-lg">Life Twin Medical AI</h2>
+                    <span class="px-2 py-0.5 rounded-full bg-bf-emerald text-bf-dark text-[10px] font-extrabold">IA MÉDICA</span>
+                  </div>
+                  <p class="text-xs text-bf-emerald font-medium">En línea • Especialista en Salud Preventiva y Medicina</p>
+                </div>
+              </div>
+
+              <button
+                onclick="resetMedicalChat()"
+                title="Reiniciar consulta médica"
+                class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition"
+              >
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Área de Mensajes -->
+            <div id="chat-messages" class="flex-1 p-5 overflow-y-auto chat-scroll space-y-4 bg-bf-cream/45">
+              <!-- Mensaje Inicial de Bienvenida -->
+              <div class="flex items-start gap-3 max-w-[90%]">
+                <div class="w-8 h-8 rounded-xl bg-bf-forest text-bf-emerald font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                  AI
+                </div>
+                <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-bf-forest/10 text-sm text-bf-dark space-y-2">
+                  <p>
+                    ¡Hola, <strong class="text-bf-forest" id="chat-greeting-name">Victoria</strong>! Soy tu <strong>Betterfly Life Twin</strong>, tu asistente de IA especializado en medicina preventiva y bienestar integral.
+                  </p>
+                  <p class="text-xs text-bf-dark/75">
+                    He sincronizado tus <strong>10,450 pasos</strong> de hoy y tu acceso activo a telemedicina con <strong>Savia</strong>. ¿En qué puedo orientarte hoy? Puedes describir algún síntoma, duda sobre exámenes médicos o pedir un plan preventivo.
+                  </p>
+                  <div class="pt-1 flex items-center gap-1.5 text-[11px] text-bf-green font-semibold">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+                    <span>Orientación médica basada en evidencia • No reemplaza urgencias presenciales</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Chips de Consulta Rápida Médica -->
+            <div class="px-4 py-2.5 bg-white border-t border-bf-forest/10 flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <span class="text-[11px] font-bold text-bf-dark/50 shrink-0">Consultas rápidas:</span>
+              <button
+                onclick="sendQuickMedicalPrompt('Tengo dolor de cabeza y fatiga visual tras trabajar frente al computador')"
+                class="shrink-0 px-3 py-1.5 rounded-full bg-bf-cream hover:bg-bf-mintSoft border border-bf-forest/15 text-xs font-semibold text-bf-forest transition"
+              >
+                🤕 Dolor de cabeza y fatiga visual
+              </button>
+              <button
+                onclick="sendQuickMedicalPrompt('Quiero mejorar mi calidad de sueño y reducir el estrés laboral')"
+                class="shrink-0 px-3 py-1.5 rounded-full bg-bf-cream hover:bg-bf-mintSoft border border-bf-forest/15 text-xs font-semibold text-bf-forest transition"
+              >
+                😴 Mejorar calidad de sueño
+              </button>
+              <button
+                onclick="sendQuickMedicalPrompt('¿Cómo interpreto mi chequeo preventivo anual (colesterol y glucosa)?')"
+                class="shrink-0 px-3 py-1.5 rounded-full bg-bf-cream hover:bg-bf-mintSoft border border-bf-forest/15 text-xs font-semibold text-bf-forest transition"
+              >
+                🩺 Interpretar chequeo preventivo
+              </button>
+              <button
+                onclick="sendQuickMedicalPrompt('Quiero activar una videoconsulta médica inmediata en Savia')"
+                class="shrink-0 px-3 py-1.5 rounded-full bg-bf-mintSoft hover:bg-bf-emerald/40 border border-bf-green/30 text-xs font-bold text-bf-forest transition"
+              >
+                🏥 Activar telemedicina en Savia
+              </button>
+            </div>
+
+            <!-- Input de Texto del Chat -->
+            <form id="chat-form" class="p-4 bg-white border-t border-bf-forest/10 flex items-center gap-2.5">
+              <input
+                type="text"
+                id="chat-input"
+                placeholder="Escribe tus síntomas, dudas médicas o consulta preventiva..."
+                autocomplete="off"
+                class="flex-1 px-4 py-3 rounded-full bg-bf-cream border border-bf-forest/15 text-sm text-bf-dark focus:outline-none focus:ring-2 focus:ring-bf-emerald focus:bg-white transition"
+              />
+              <button
+                type="submit"
+                id="chat-submit-btn"
+                class="px-5 py-3 rounded-full bg-bf-emerald hover:bg-bf-emeraldHover text-bf-dark font-extrabold text-sm shadow-glow transition flex items-center gap-1.5 shrink-0"
+              >
+                <span>Enviar</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       LÓGICA DE LA APLICACIÓN (ESTADO, NAVEGACIÓN, STAY Y GEMINI MEDICAL AI)
+  ====================================================================== -->
+  <script>
+    // Estado global de la sesión
+    const appState = {
+      isLoggedIn: false,
+      userName: 'Victoria',
+      userEmail: 'victoria.mendoza@empresa.com',
+      betterCoins: 1450,
+      stepsToday: 10450,
+      lastCoupon: 'BFLY-STAY20-948',
+      chatHistory: []
+    };
+
+    // Inicializar iconos de Lucide al cargar
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+    });
+
+    // -----------------------------------------------------------------------
+    // 1. GESTIÓN DE INICIO DE SESIÓN
+    // -----------------------------------------------------------------------
+    const loginForm = document.getElementById('login-form');
+    const togglePasswordBtn = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('login-password');
+
+    togglePasswordBtn.addEventListener('click', () => {
+      const isPass = passwordInput.type === 'password';
+      passwordInput.type = isPass ? 'text' : 'password';
+    });
+
+    function fillDemoCredentials() {
+      document.getElementById('login-email').value = 'victoria.mendoza@empresa.com';
+      document.getElementById('login-password').value = 'Betterfly2026!';
+      document.getElementById('login-error').classList.add('hidden');
+      showToast('Credenciales demo cargadas', 'info');
+    }
+
+    function quickDemoLogin() {
+      fillDemoCredentials();
+      completeLogin('victoria.mendoza@empresa.com');
+    }
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('login-email').value.trim();
+      const pass = document.getElementById('login-password').value.trim();
+      const errorBox = document.getElementById('login-error');
+
+      if (!email || !email.includes('@') || pass.length < 4) {
+        errorBox.classList.remove('hidden');
+        return;
+      }
+      errorBox.classList.add('hidden');
+      completeLogin(email);
+    });
+
+    function completeLogin(email) {
+      appState.isLoggedIn = true;
+      appState.userEmail = email;
+
+      // Extraer nombre legible del correo
+      const rawName = email.split('@')[0].split('.')[0];
+      const formattedName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
+      appState.userName = formattedName || 'Victoria';
+
+      // Actualizar UI con nombre e iniciales
+      document.getElementById('header-username').textContent = appState.userName;
+      document.getElementById('hero-username').textContent = appState.userName;
+      document.getElementById('chat-greeting-name').textContent = appState.userName;
+      document.getElementById('user-avatar-initials').textContent = appState.userName.slice(0, 2).toUpperCase();
+
+      // Cambiar vista de Login a App Shell
+      document.getElementById('view-login').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      navigateTo('services');
+      updateCoinsUI();
+      showToast(`¡Bienvenida a Betterfly, ${appState.userName}!`, 'success');
+    }
+
+    function logout() {
+      appState.isLoggedIn = false;
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('view-login').classList.remove('hidden');
+      showToast('Has cerrado sesión correctamente', 'info');
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. NAVEGACIÓN ENTRE PANTALLAS (SERVICIOS, STAY, LIFE TWIN)
+    // -----------------------------------------------------------------------
+    function navigateTo(viewName) {
+      const views = ['services', 'stay', 'lifetwin'];
+      views.forEach((v) => {
+        const el = document.getElementById(`view-${v}`);
+        const navBtn = document.getElementById(`nav-btn-${v}`);
+        if (v === viewName) {
+          el.classList.remove('hidden');
+          // Re-disparar animación
+          el.classList.remove('view-enter');
+          void el.offsetWidth;
+          el.classList.add('view-enter');
+
+          if (navBtn) {
+            navBtn.classList.add('bg-bf-dark', 'text-white');
+            navBtn.classList.remove('text-bf-dark/75');
+          }
+        } else {
+          el.classList.add('hidden');
+          if (navBtn) {
+            navBtn.classList.remove('bg-bf-dark', 'text-white');
+            navBtn.classList.add('text-bf-dark/75');
+          }
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. LÓGICA DE BETTERFLY STAY (SIMULADOR DE HÁBITOS Y CANJE AIRBNB)
+    // -----------------------------------------------------------------------
+    function updateCoinsUI() {
+      const formattedCoins = appState.betterCoins.toLocaleString('es-ES');
+      document.getElementById('header-coins').textContent = formattedCoins;
+      document.getElementById('stay-coins-display').textContent = formattedCoins;
+      document.getElementById('stay-steps-count').textContent = appState.stepsToday.toLocaleString('es-ES');
+
+      // Calcular progreso hacia 2,000 BC (para 20% OFF)
+      const pct = Math.min(100, Math.round((appState.betterCoins / 2000) * 100));
+      document.getElementById('stay-progress-bar').style.width = `${pct}%`;
+      document.getElementById('stay-progress-label').textContent = `${pct}% (Meta: 2,000 BC)`;
+
+      const discountBadge = document.getElementById('stay-discount-badge');
+      const unlockTitle = document.getElementById('stay-unlock-title');
+      if (appState.betterCoins >= 1500) {
+        discountBadge.textContent = '20% OFF Desbloqueado';
+        unlockTitle.textContent = '¡20% OFF DESBLOQUEADO!';
+      } else {
+        discountBadge.textContent = '15% OFF Activo';
+        unlockTitle.textContent = '¡15% OFF LISTO PARA CANJEAR!';
+      }
+    }
+
+    function addHealthyHabit(stepsAdded, coinsAdded, message) {
+      appState.stepsToday += stepsAdded;
+      appState.betterCoins += coinsAdded;
+      updateCoinsUI();
+      showToast(message, 'success');
+    }
+
+    function redeemStay(stayName, costCoins, couponPrefix) {
+      if (appState.betterCoins < costCoins) {
+        showToast(`Necesitas ${costCoins} BetterCoins. ¡Registra más pasos en el Paso 1!`, 'error');
+        return;
+      }
+
+      appState.betterCoins -= costCoins;
+      updateCoinsUI();
+
+      const randomCode = `${couponPrefix}-${Math.floor(100 + Math.random() * 900)}`;
+      appState.lastCoupon = randomCode;
+
+      const couponBox = document.getElementById('redeemed-coupon-box');
+      document.getElementById('redeemed-coupon-code').textContent = randomCode;
+      couponBox.classList.remove('hidden');
+
+      showToast(`¡Estadía "${stayName}" canjeada! Código Airbnb generado: ${randomCode}`, 'success');
+    }
+
+    function copyCouponCode() {
+      const tempInput = document.createElement('input');
+      tempInput.value = appState.lastCoupon;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Código ${appState.lastCoupon} copiado al portapapeles`, 'success');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. CHAT INTERACTIVO CON IA MÉDICA (BETTERFLY LIFE TWIN)
+    // -----------------------------------------------------------------------
+    const chatForm = document.getElementById('chat-form');
+    const chatInput = document.getElementById('chat-input');
+    const chatMessages = document.getElementById('chat-messages');
+
+    function sendQuickMedicalPrompt(promptText) {
+      chatInput.value = promptText;
+      handleSendMedicalMessage(promptText);
+    }
+
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = chatInput.value.trim();
+      if (!text) return;
+      handleSendMedicalMessage(text);
+    });
+
+    function resetMedicalChat() {
+      appState.chatHistory = [];
+      chatMessages.innerHTML = `
+        <div class="flex items-start gap-3 max-w-[90%]">
+          <div class="w-8 h-8 rounded-xl bg-bf-forest text-bf-emerald font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
+          <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-bf-forest/10 text-sm text-bf-dark space-y-2">
+            <p>Consulta reiniciada, <strong>${appState.userName}</strong>. Estoy listo para analizar tus parámetros de salud, síntomas o activar tus beneficios médicos en Savia.</p>
+          </div>
+        </div>
+      `;
+      showToast('Nueva sesión médica iniciada', 'info');
+    }
+
+    async function handleSendMedicalMessage(userText) {
+      chatInput.value = '';
+      appendUserBubble(userText);
+      const typingId = appendTypingIndicator();
+
+      try {
+        const aiReply = await queryGeminiMedicalAI(userText);
+        removeTypingIndicator(typingId);
+        appendAIBubble(aiReply);
+      } catch (err) {
+        removeTypingIndicator(typingId);
+        const fallbackReply = generateStructuredMedicalFallback(userText);
+        appendAIBubble(fallbackReply);
+      }
+    }
+
+    function appendUserBubble(text) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex items-start justify-end gap-2.5';
+      wrapper.innerHTML = `
+        <div class="bg-bf-dark text-white rounded-2xl rounded-tr-none px-4 py-3 shadow-sm max-w-[85%] text-sm leading-relaxed">
+          ${escapeHTML(text)}
+        </div>
+        <div class="w-8 h-8 rounded-xl bg-bf-emerald text-bf-dark font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+          ${appState.userName.slice(0, 2).toUpperCase()}
+        </div>
+      `;
+      chatMessages.appendChild(wrapper);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function appendTypingIndicator() {
+      const id = 'typing-' + Date.now();
+      const wrapper = document.createElement('div');
+      wrapper.id = id;
+      wrapper.className = 'flex items-start gap-3 max-w-[85%]';
+      wrapper.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-bf-forest text-bf-emerald font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
+        <div class="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm border border-bf-forest/10 flex items-center gap-2">
+          <span class="text-xs font-semibold text-bf-forest">Life Twin está analizando tus parámetros</span>
+          <span class="flex gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-bf-green typing-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-bf-green typing-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-bf-green typing-dot"></span>
+          </span>
+        </div>
+      `;
+      chatMessages.appendChild(wrapper);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+      return id;
+    }
+
+    function removeTypingIndicator(id) {
+      const el = document.getElementById(id);
+      if (el) el.remove();
+    }
+
+    function appendAIBubble(markdownText) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'flex items-start gap-3 max-w-[92%] view-enter';
+      wrapper.innerHTML = `
+        <div class="w-8 h-8 rounded-xl bg-bf-forest text-bf-emerald font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+          AI
+        </div>
+        <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-bf-forest/10 text-sm text-bf-dark space-y-2.5 leading-relaxed">
+          ${formatMedicalResponse(markdownText)}
+          <div class="pt-2 border-t border-bf-forest/10 flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-semibold text-bf-forest/70">Plan ajustado a tus hábitos Betterfly</span>
+            <button
+              onclick="showToast('Videoconsulta médica en Savia agendada para hoy. Revisa tu correo.', 'success')"
+              class="px-3 py-1 rounded-full bg-bf-mintSoft hover:bg-bf-emerald text-bf-forest font-extrabold text-[11px] transition flex items-center gap-1"
+            >
+              <span>Agendar médico en Savia</span>
+              <span>→</span>
+            </button>
+          </div>
+        </div>
+      `;
+      chatMessages.appendChild(wrapper);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    // Llamada a Gemini API (gemini-3-flash-preview) con reintentos exponenciales
+    async function queryGeminiMedicalAI(userPrompt) {
+      const apiKey = "";
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      const systemInstruction = `Eres "Betterfly Life Twin", un gemelo digital de bienestar e inteligencia artificial especializada en medicina preventiva, salud ocupacional y hábitos saludables dentro de la plataforma corporativa Betterfly.
+      El usuario se llama ${appState.userName}, hoy lleva ${appState.stepsToday} pasos registrados y tiene ${appState.betterCoins} BetterCoins.
+      Responde siempre en español con tono empático, profesional, claro y estructurado en 3 bloques cortos:
+      1) Orientación Clínica Preventiva (posibles causas comunes y preguntas de triaje).
+      2) Plan de Acción y Hábitos (medidas prácticas inmediatas).
+      3) Signos de Alarma y Beneficio Betterfly (cuándo acudir a urgencias y cómo aprovechar telemedicina Savia o Headspace).
+      Sé conciso (máximo 160 palabras) y usa viñetas claras.`;
+
+      appState.chatHistory.push({ role: 'user', parts: [{ text: userPrompt }] });
+
+      const payload = {
+        contents: appState.chatHistory,
+        systemInstruction: {
+          parts: [{ text: systemInstruction }]
+        }
+      };
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+
+          const result = await response.json();
+          const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!replyText) throw new Error('Empty response');
+
+          appState.chatHistory.push({ role: 'model', parts: [{ text: replyText }] });
+          return replyText;
+        } catch (error) {
+          if (attempt === delays.length) throw error;
+          await new Promise((res) => setTimeout(res, delays[attempt]));
+        }
+      }
+    }
+
+    // Respaldo inteligente local si no hay conexión externa disponible
+    function generateStructuredMedicalFallback(query) {
+      const q = query.toLowerCase();
+      if (q.includes('cabeza') || q.includes('visual') || q.includes('pantalla')) {
+        return `**1. Orientación Clínica Preventiva:**
+La cefalea tensional junto con fatiga visual suele asociarse a exposición prolongada a pantallas, tensión cervical o deshidratación leve.
+
+**2. Plan de Acción Inmediato:**
+• Aplica la regla **20-20-20**: cada 20 minutos, mira un objeto a 6 metros durante 20 segundos.
+• Hidrátate con 1-2 vasos de agua y realiza estiramientos suaves de cuello.
+• Reduce el brillo de tu monitor y evita automedicarte sin evaluación.
+
+**3. Signos de Alarma y Beneficio Betterfly:**
+Si el dolor es súbito muy intenso, se acompaña de fiebre, visión doble o rigidez de nuca, acude a urgencias. Puedes iniciar ahora mismo una videoconsulta con un médico general en **Savia**.`;
+      }
+
+      if (q.includes('sueño') || q.includes('estrés') || q.includes('dormir')) {
+        return `**1. Orientación Clínica Preventiva:**
+El estrés sostenido eleva el cortisol nocturno, fragmentando la arquitectura del sueño profundo y reduciendo tu recuperación física.
+
+**2. Plan de Acción Inmediato:**
+• Desconecta pantallas 45 minutos antes de acostarte y mantén tu habitación fresca y oscura.
+• Realiza 10 minutos de respiración guiada antes de dormir (activa tu beneficio gratuito en **Headspace**).
+• Evita cafeína después de las 15:00 hrs.
+
+**3. Beneficio Betterfly Activado:**
+Te sugiero registrar tu descanso esta semana para sumar **+150 BetterCoins** hacia tu próxima escapada en **Betterfly Stay**.`;
+      }
+
+      if (q.includes('chequeo') || q.includes('colesterol') || q.includes('glucosa')) {
+        return `**1. Orientación Clínica Preventiva:**
+En un perfil metabólico preventivo adulto, se busca mantener glucosa en ayunas < 100 mg/dL, colesterol LDL < 100-130 mg/dL y triglicéridos < 150 mg/dL según riesgo cardiovascular.
+
+**2. Plan de Acción y Hábitos:**
+• Tus **${appState.stepsToday.toLocaleString('es-ES')} pasos** diarios son un excelente factor protector metabólico.
+• Prioriza fibra soluble, grasas saludables (aceite de oliva, frutos secos) y reduce azúcares refinados.
+
+**3. Siguiente Paso:**
+Comparte tus valores exactos aquí o agenda una revisión de analíticas con un internista en **Savia** sin costo adicional.`;
+      }
+
+      return `**1. Análisis de tu Gemelo Digital:**
+He recibido tu consulta: *"${query}"*. Para darte una orientación médica más precisa, cuéntame desde cuándo presentas este síntoma y si tienes antecedentes relevantes.
+
+**2. Recomendación Preventiva:**
+• Mantén una hidratación adecuada y pausas activas cada 90 minutos.
+• Continúa con tu racha saludable de **${appState.stepsToday.toLocaleString('es-ES')} pasos** hoy.
+
+**3. Atención Médica Directa:**
+Si presentas dolor agudo, fiebre alta o dificultad respiratoria, acude a urgencias. De lo contrario, puedes conectarte en menos de 10 minutos con un médico en **Savia** desde el botón inferior.`;
+    }
+
+    function formatMedicalResponse(text) {
+      const safe = escapeHTML(text);
+      return safe
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="text-bf-forest">$1</strong>')
+        .replace(/\n• /g, '<br>• ')
+        .replace(/\n/g, '<br>');
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. SISTEMA DE NOTIFICACIONES TOAST
+    // -----------------------------------------------------------------------
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-bf-dark text-white px-4 py-3 rounded-2xl shadow-card border border-bf-emerald/40 flex items-center justify-between gap-3 text-xs font-semibold view-enter';
+
+      const dotColor = type === 'error' ? 'bg-red-400' : type === 'info' ? 'bg-sky-400' : 'bg-bf-emerald';
+      toast.innerHTML = `
+        <div class="flex items-center gap-2.5">
+          <span class="w-2.5 h-2.5 rounded-full ${dotColor} shrink-0"></span>
+          <span>${escapeHTML(message)}</span>
+        </div>
+        <button onclick="this.parentElement.remove()" class="text-white/60 hover:text-white font-bold">✕</button>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 4200);
+    }
+  </script>
+</body>
+</html>
