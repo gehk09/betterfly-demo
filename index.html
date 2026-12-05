@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Betterfly — Retribución Flexible, Stay, Life Twin AI & Gestión RR.HH.</title>
+  <title>Betterfly — Bienestar Personalizado por Etapa de Vida, Stay, Life Twin AI & RR.HH.</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Inter & Plus Jakarta Sans para títulos impactantes -->
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,700;0,800;1,800;1,900&display=swap" rel="stylesheet">
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -51,7 +51,6 @@
       min-height: 100vh;
     }
 
-    /* Animaciones suaves */
     @keyframes floatSlow {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-6px) rotate(2deg); }
@@ -68,7 +67,6 @@
       animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
-    /* Scrollbar limpio para el chat */
     .chat-scroll::-webkit-scrollbar {
       width: 6px;
     }
@@ -83,7 +81,6 @@
       background: #94A3B8;
     }
 
-    /* Typing dots */
     .typing-dot {
       animation: typingBounce 1.4s infinite ease-in-out both;
     }
@@ -101,10 +98,9 @@
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
   <!-- =====================================================================
-       PANTALLA 1: INICIO DE SESIÓN CON SELECTOR DE SEGMENTO
+       PANTALLA 1: INICIO DE SESIÓN CON PERFILES POR ETAPA DE VIDA Y EMPRESA
   ====================================================================== -->
   <section id="view-login" class="min-h-screen flex flex-col justify-between p-4 sm:p-8">
-    <!-- Header minimalista Login -->
     <header class="max-w-7xl w-full mx-auto flex items-center justify-between py-2">
       <div class="flex items-center gap-2.5">
         <span class="font-display font-extrabold italic text-2xl sm:text-3xl tracking-tight text-bf-dark">BETTERFLY</span>
@@ -117,58 +113,64 @@
       </div>
       <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-bf-forest bg-white/80 backdrop-blur px-3.5 py-1.5 rounded-full border border-bf-forest/10">
         <span class="w-2 h-2 rounded-full bg-bf-emerald animate-pulse"></span>
-        Plataforma B2B2C • Empresas & Colaboradores
+        Todo en una sola plataforma • Bienestar Personalizado
       </div>
     </header>
 
-    <!-- Contenedor Central Login -->
     <main class="max-w-6xl w-full mx-auto my-auto py-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-      <!-- Columna Izquierda: Propuesta de Valor Segmentada -->
+      <!-- Columna Izquierda: Propuesta de Valor -->
       <div class="lg:col-span-6 space-y-6">
         <div class="inline-flex items-center gap-2 bg-bf-mintSoft border border-bf-green/25 text-bf-forest px-4 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase">
-          <span>✨ Bienestar Personalizado por Segmento</span>
+          <span>✨ Adiós a los beneficios genéricos</span>
         </div>
 
-        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.25rem] leading-[1.08] tracking-tight text-bf-dark">
-          Tu equipo merece más: retribución flexible, bienestar y métricas reales
+        <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[3.15rem] leading-[1.08] tracking-tight text-bf-dark">
+          Bienestar adaptado a cada perfil y etapa de vida en un solo lugar
         </h1>
 
         <p class="text-base sm:text-lg text-bf-dark/75 leading-relaxed max-w-xl">
-          Una sola plataforma diseñada para resolver los retos de <strong class="text-bf-forest">Gestión Humana (ROI y adopción)</strong> y adaptarse a la <strong class="text-bf-forest">etapa de vida de cada colaborador</strong>.
+          Porque una colaboradora de <strong class="text-bf-forest">20 años</strong> no valora lo mismo que una madre de <strong class="text-bf-forest">40 años con hijos</strong>. Unificamos proveedores, potenciamos la adopción y damos <strong class="text-bf-forest">analítica real a RR.HH.</strong>
         </p>
 
-        <!-- Mini pills de características -->
-        <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
+        <!-- Pilares de la propuesta de valor -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 max-w-xl">
           <div class="bg-white/90 rounded-2xl p-3.5 shadow-soft border border-bf-forest/5">
             <div class="w-8 h-8 rounded-xl bg-bf-mintSoft text-bf-green flex items-center justify-center mb-2">
-              <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+              <i data-lucide="user-cog" class="w-4 h-4"></i>
             </div>
-            <p class="text-xs font-bold text-bf-dark">Analítica RR.HH.</p>
-            <p class="text-[11px] text-bf-dark/60 mt-0.5">Métricas de ROI</p>
-          </div>
-          <div class="bg-white/90 rounded-2xl p-3.5 shadow-soft border border-bf-forest/5">
-            <div class="w-8 h-8 rounded-xl bg-rose-50 text-bf-airbnb flex items-center justify-center mb-2">
-              <i data-lucide="home" class="w-4 h-4"></i>
-            </div>
-            <p class="text-xs font-bold text-bf-dark">Betterfly Stay</p>
-            <p class="text-[11px] text-bf-dark/60 mt-0.5">Alianza Airbnb</p>
+            <p class="text-xs font-bold text-bf-dark">Por Etapa de Vida</p>
+            <p class="text-[11px] text-bf-dark/60 mt-0.5">20 vs 40+ con hijos</p>
           </div>
           <div class="bg-white/90 rounded-2xl p-3.5 shadow-soft border border-bf-forest/5">
             <div class="w-8 h-8 rounded-xl bg-emerald-50 text-bf-forest flex items-center justify-center mb-2">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <p class="text-xs font-bold text-bf-dark">1 Sola Plataforma</p>
+            <p class="text-[11px] text-bf-dark/60 mt-0.5">Proveedores unidos</p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3.5 shadow-soft border border-bf-forest/5">
+            <div class="w-8 h-8 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-2">
+              <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+            </div>
+            <p class="text-xs font-bold text-bf-dark">Escucha y Data</p>
+            <p class="text-[11px] text-bf-dark/60 mt-0.5">Visibilidad RR.HH.</p>
+          </div>
+          <div class="bg-white/90 rounded-2xl p-3.5 shadow-soft border border-bf-forest/5">
+            <div class="w-8 h-8 rounded-xl bg-rose-50 text-bf-airbnb flex items-center justify-center mb-2">
               <i data-lucide="bot" class="w-4 h-4"></i>
             </div>
-            <p class="text-xs font-bold text-bf-dark">Life Twin IA</p>
-            <p class="text-[11px] text-bf-dark/60 mt-0.5">Salud preventiva</p>
+            <p class="text-xs font-bold text-bf-dark">Life Twin & Stay</p>
+            <p class="text-[11px] text-bf-dark/60 mt-0.5">IA + Airbnb</p>
           </div>
         </div>
       </div>
 
-      <!-- Columna Derecha: Tarjeta de Login con Selector de Perfil -->
+      <!-- Columna Derecha: Tarjeta de Login con Perfiles Demostrativos -->
       <div class="lg:col-span-6 flex justify-center lg:justify-end">
         <div class="w-full max-w-md bg-white rounded-3xl p-7 sm:p-9 shadow-card border border-bf-forest/10">
           <div class="mb-5">
             <h2 class="font-display font-extrabold text-2xl text-bf-dark">Ingresa a Betterfly</h2>
-            <p class="text-sm text-bf-dark/65 mt-1">Selecciona tu perfil de acceso o usa las cuentas asignadas.</p>
+            <p class="text-sm text-bf-dark/65 mt-1">Prueba cómo cambia la experiencia según el perfil.</p>
           </div>
 
           <!-- SELECTOR DE SEGMENTO (COLABORADOR VS EMPRESA) -->
@@ -219,7 +221,7 @@
                   Contraseña
                 </label>
                 <span id="role-badge-hint" class="text-[11px] font-bold text-bf-green">
-                  Perfil: Usuario Final
+                  Perfil: Etapa Inicial (20 años)
                 </span>
               </div>
               <div class="relative">
@@ -258,48 +260,56 @@
                 <i data-lucide="arrow-right" class="w-4 h-4"></i>
               </button>
 
-              <!-- ACCESOS DIRECTOS PARA DEMO EN EXPOSICIÓN -->
-              <div class="pt-2 border-t border-bf-forest/10 space-y-2">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-center text-bf-dark/50">
-                  Accesos rápidos para demostración
+              <!-- ACCESOS DIRECTOS PARA COMPARAR PERFILES EN LA EXPOSICIÓN -->
+              <div class="pt-2.5 border-t border-bf-forest/10 space-y-2">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-center text-bf-dark/55">
+                  Demo en vivo: compara etapas de vida y RR.HH.
                 </p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <button
                     type="button"
-                    onclick="quickAccountLogin('tammy@mail.isil.pe')"
-                    class="py-2.5 px-3.5 rounded-2xl bg-bf-emerald hover:bg-bf-emeraldHover text-bf-dark font-extrabold text-xs shadow-sm transition flex items-center justify-center gap-1.5"
+                    onclick="quickPersonaLogin('tammy')"
+                    class="py-2.5 px-3 rounded-2xl bg-bf-emerald hover:bg-bf-emeraldHover text-bf-dark font-extrabold text-xs shadow-sm transition flex flex-col items-center justify-center leading-tight"
                   >
-                    <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-                    <span>Colaborador (Tammy)</span>
+                    <span>⚡ Tammy (20 años)</span>
+                    <span class="text-[10px] font-semibold opacity-80">Sin hijos • Smart Fit & Nike</span>
                   </button>
                   <button
                     type="button"
-                    onclick="quickAccountLogin('tmquijandriar@isil.pe')"
-                    class="py-2.5 px-3.5 rounded-2xl bg-bf-mintSoft hover:bg-bf-mint text-bf-forest border border-bf-green/30 font-extrabold text-xs transition flex items-center justify-center gap-1.5"
+                    onclick="quickPersonaLogin('valeria')"
+                    class="py-2.5 px-3 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-950 border border-sky-300 font-extrabold text-xs shadow-sm transition flex flex-col items-center justify-center leading-tight"
                   >
-                    <i data-lucide="building-2" class="w-3.5 h-3.5 text-bf-green"></i>
-                    <span>Empresa (RR.HH.)</span>
+                    <span>🛡️ Valeria (40 años)</span>
+                    <span class="text-[10px] font-semibold opacity-80">Con 2 hijos • Maison Santé & MAPFRE</span>
                   </button>
                 </div>
+                <button
+                  type="button"
+                  onclick="quickAccountLogin('tmquijandriar@isil.pe')"
+                  class="w-full py-2.5 px-3.5 rounded-2xl bg-bf-mintSoft hover:bg-bf-mint text-bf-forest border border-bf-green/30 font-extrabold text-xs transition flex items-center justify-center gap-1.5"
+                >
+                  <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-bf-green"></i>
+                  <span>Vista Empresa RR.HH. (Analítica y Adopción)</span>
+                </button>
               </div>
             </div>
           </form>
 
           <div class="mt-5 pt-4 border-t border-bf-forest/10 flex items-center justify-between text-[11px] text-bf-dark/60">
-            <span>Segmentación B2B & B2C Activa</span>
-            <span class="font-bold text-bf-forest">v4.5 ISIL</span>
+            <span>Hiperpersonalización Activa</span>
+            <span class="font-bold text-bf-forest">v5.0 ISIL</span>
           </div>
         </div>
       </div>
     </main>
 
     <footer class="max-w-7xl w-full mx-auto text-center text-xs text-bf-dark/50 py-2">
-      © 2026 Betterfly • Todos los derechos reservados • Bienestar, Retribución Flexible y Prevención
+      © 2026 Betterfly • Bienestar Personalizado, Todo en Una Plataforma & Analítica RR.HH.
     </footer>
   </section>
 
   <!-- =====================================================================
-       SHELL PRINCIPAL AUTENTICADO (COLABORADOR + EMPRESA RR.HH.)
+       SHELL PRINCIPAL AUTENTICADO
   ====================================================================== -->
   <div id="app-shell" class="hidden min-h-screen flex flex-col">
     <!-- NAVBAR SUPERIOR -->
@@ -324,7 +334,7 @@
               onclick="navigateTo('services')"
               class="px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-bf-dark text-white"
             >
-              Servicios Colaborador
+              Mi Bienestar
             </button>
             <button
               id="nav-btn-stay"
@@ -348,14 +358,13 @@
               class="px-3.5 py-1.5 rounded-full text-xs font-bold transition text-bf-dark/75 hover:text-bf-dark flex items-center gap-1.5"
             >
               <i data-lucide="bar-chart-2" class="w-3.5 h-3.5 text-bf-green"></i>
-              <span>Panel Empresa (RR.HH.)</span>
+              <span>Escucha & Analítica RR.HH.</span>
             </button>
           </nav>
         </div>
 
         <!-- Saldo BetterCoins / Rol + Perfil + Logout -->
         <div class="flex items-center gap-2.5 sm:gap-3">
-          <!-- Pill BetterCoins (visible en vista colaborador) -->
           <button
             id="header-coins-pill"
             onclick="navigateTo('stay')"
@@ -367,7 +376,6 @@
             <span class="hidden sm:inline text-xs font-semibold text-bf-dark/70">BetterCoins</span>
           </button>
 
-          <!-- Pill Rol Empresa (visible en vista empresa) -->
           <div
             id="header-company-pill"
             class="hidden items-center gap-2 bg-bf-forest text-white px-3.5 py-1.5 rounded-full shadow-sm text-xs font-bold"
@@ -376,18 +384,16 @@
             <span>Admin RR.HH. • 160 Colaboradores</span>
           </div>
 
-          <!-- Perfil usuario -->
           <div class="hidden sm:flex items-center gap-2 bg-white/80 border border-bf-forest/10 pl-1.5 pr-3 py-1 rounded-full">
             <div class="w-7 h-7 rounded-full bg-bf-forest text-bf-emerald font-bold text-xs flex items-center justify-center" id="user-avatar-initials">
               TA
             </div>
             <div class="text-left leading-tight">
-              <span id="header-username" class="block text-xs font-bold text-bf-dark">Tammy</span>
-              <span id="header-user-role-label" class="block text-[10px] font-semibold text-bf-green">Colaborador</span>
+              <span id="header-username" class="block text-xs font-bold text-bf-dark">Tammy (20)</span>
+              <span id="header-user-role-label" class="block text-[10px] font-semibold text-bf-green">Sin hijos • Etapa Inicial</span>
             </div>
           </div>
 
-          <!-- Cerrar sesión -->
           <button
             onclick="logout()"
             title="Cerrar sesión"
@@ -401,39 +407,75 @@
 
       <!-- Navegación móvil compacta -->
       <div class="flex md:hidden items-center gap-1.5 px-4 pb-2.5 overflow-x-auto">
-        <button onclick="navigateTo('services')" class="shrink-0 px-3 py-1 rounded-full bg-white border border-bf-forest/10 text-[11px] font-bold text-bf-dark">Servicios</button>
+        <button onclick="navigateTo('services')" class="shrink-0 px-3 py-1 rounded-full bg-white border border-bf-forest/10 text-[11px] font-bold text-bf-dark">Mi Bienestar</button>
         <button onclick="navigateTo('stay')" class="shrink-0 px-3 py-1 rounded-full bg-white border border-bf-forest/10 text-[11px] font-bold text-bf-dark">Stay</button>
         <button onclick="navigateTo('lifetwin')" class="shrink-0 px-3 py-1 rounded-full bg-white border border-bf-forest/10 text-[11px] font-bold text-bf-dark">Life Twin IA</button>
-        <button onclick="navigateTo('company')" class="shrink-0 px-3 py-1 rounded-full bg-bf-mintSoft border border-bf-green/30 text-[11px] font-extrabold text-bf-forest">Panel RR.HH.</button>
+        <button onclick="navigateTo('company')" class="shrink-0 px-3 py-1 rounded-full bg-bf-mintSoft border border-bf-green/30 text-[11px] font-extrabold text-bf-forest">Analítica RR.HH.</button>
       </div>
     </header>
 
     <!-- ===================================================================
-         PANTALLA 2: PLATAFORMA PRINCIPAL - SERVICIOS DE BETTERFLY (COLABORADOR)
+         PANTALLA 2: BIENESTAR PERSONALIZADO POR PERFIL Y ETAPA DE VIDA
     ==================================================================== -->
     <main id="view-services" class="flex-1 view-enter">
-      <!-- HERO SECTION -->
-      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-10">
-        <div class="bg-white/75 backdrop-blur-sm rounded-[2rem] p-6 sm:p-10 lg:p-12 shadow-soft border border-bf-forest/10 relative overflow-hidden">
+      <!-- BARRA COMPARATIVA EN VIVO: CHICA DE 20 AÑOS VS MUJER DE 40 CON HIJOS -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        <div class="bg-bf-dark text-white rounded-2xl p-3.5 sm:px-5 sm:py-3.5 shadow-soft flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 text-xs">
+            <span class="px-2.5 py-1 rounded-full bg-bf-emerald text-bf-dark font-extrabold uppercase tracking-wider shrink-0">
+              Simulador Etapa de Vida
+            </span>
+            <span class="text-white/85">
+              Cambia de perfil para ver cómo la plataforma muestra únicamente los beneficios de cada etapa:
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="persona-switch-tammy"
+              onclick="switchCollaboratorPersona('tammy')"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-bf-emerald text-bf-dark shadow-sm"
+            >
+              <span>⚡ Tammy (20 años, sin hijos)</span>
+            </button>
+            <button
+              id="persona-switch-valeria"
+              onclick="switchCollaboratorPersona('valeria')"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white"
+            >
+              <span>🛡️ Valeria (40 años, 2 hijos)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- HERO SECTION PERSONALIZADO -->
+      <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10">
+        <div class="bg-white/80 backdrop-blur-sm rounded-[2rem] p-6 sm:p-10 lg:p-11 shadow-soft border border-bf-forest/10 relative overflow-hidden">
           <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-bf-emerald/15 blur-3xl pointer-events-none"></div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            <!-- Texto Hero + Dos Botones Principales -->
-            <div class="lg:col-span-7 space-y-6">
-              <div class="inline-flex items-center gap-2 bg-bf-mintSoft text-bf-forest px-3.5 py-1.5 rounded-full text-xs font-bold">
-                <span>👋 ¡Qué alegría verte, <span id="hero-username">Tammy</span>! (<span id="hero-email-badge">tammy@mail.isil.pe</span>)</span>
+            <div class="lg:col-span-7 space-y-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-2 bg-bf-mintSoft text-bf-forest px-3.5 py-1.5 rounded-full text-xs font-bold">
+                  👋 ¡Hola, <span id="hero-username">Tammy</span>! (<span id="hero-stage-pill">20 años • Etapa Inicial</span>)
+                </span>
+                <span class="inline-flex items-center gap-1.5 bg-white border border-bf-forest/10 text-bf-dark/75 px-3 py-1.5 rounded-full text-xs font-bold">
+                  <i data-lucide="layers" class="w-3.5 h-3.5 text-bf-green"></i>
+                  <span>6 proveedores unificados en 1 app</span>
+                </span>
               </div>
 
-              <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.85rem] leading-[1.1] tracking-tight text-bf-dark">
-                Tus beneficios personalizados según tu estilo y etapa de vida
+              <h1 id="hero-headline" class="font-display font-extrabold text-3xl sm:text-4xl lg:text-[2.7rem] leading-[1.1] tracking-tight text-bf-dark">
+                Beneficios diseñados para tu ritmo joven, energía y movimiento
               </h1>
 
-              <p class="text-sm sm:text-base text-bf-dark/75 leading-relaxed max-w-2xl">
-                Sin trámites complejos ni paquetes rígidos: accede desde un solo lugar a retribución flexible, telemedicina familiar, <strong class="text-bf-forest">Betterfly Stay</strong> y <strong class="text-bf-forest">Life Twin AI</strong>.
+              <p id="hero-subheadline" class="text-sm sm:text-base text-bf-dark/75 leading-relaxed max-w-2xl">
+                Nada de seguros rígidos que no usas: activamos automáticamente tu pase Smart Fit multisede, descuentos diarios en Nike y escapadas con <strong class="text-bf-forest">Betterfly Stay</strong>.
               </p>
 
-              <!-- DOS BOTONES DESTACADOS DE ACCESO DIRECTO -->
-              <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+              <!-- DOS BOTONES DESTACADOS -->
+              <div class="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 <button
                   onclick="navigateTo('stay')"
                   class="group relative flex items-center justify-between sm:justify-start gap-3.5 px-6 py-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white shadow-card transition transform hover:-translate-y-0.5 active:translate-y-0"
@@ -446,7 +488,7 @@
                       <span class="font-display font-extrabold text-base">Betterfly Stay</span>
                       <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-bf-airbnb text-white">Alianza Airbnb</span>
                     </div>
-                    <span class="block text-xs text-white/75">Canjea tus hábitos por estadías</span>
+                    <span id="hero-stay-desc" class="block text-xs text-white/75">Escapadas de fin de semana con tus pasos</span>
                   </div>
                   <i data-lucide="arrow-up-right" class="w-5 h-5 text-bf-emerald ml-1"></i>
                 </button>
@@ -461,54 +503,52 @@
                   <div class="text-left">
                     <div class="flex items-center gap-2">
                       <span class="font-display font-extrabold text-base">Betterfly Life Twin</span>
-                      <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-bf-dark text-bf-emerald">IA Medicina</span>
+                      <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-bf-dark text-bf-emerald">IA Salud</span>
                     </div>
-                    <span class="block text-xs text-bf-dark/80 font-medium">Chat con IA especializada en salud</span>
+                    <span id="hero-lifetwin-desc" class="block text-xs text-bf-dark/80 font-medium">Orientación preventiva y estrés 24/7</span>
                   </div>
                   <i data-lucide="arrow-up-right" class="w-5 h-5 text-bf-dark ml-1"></i>
                 </button>
               </div>
             </div>
 
-            <!-- Tarjeta Virtual Resumen -->
+            <!-- Tarjeta Virtual Resumen Dinámica -->
             <div class="lg:col-span-5 flex justify-center">
               <div class="w-full max-w-sm bg-white rounded-[2rem] p-6 shadow-card border border-bf-forest/10 relative animate-float">
                 <div class="flex items-center justify-between mb-4">
                   <div>
-                    <p class="text-xs font-semibold text-bf-dark/55">Resumen de consumo y protección</p>
-                    <p class="text-sm font-extrabold text-bf-forest">Periodo activo 2026</p>
+                    <p class="text-xs font-semibold text-bf-dark/55">Paquete activo personalizado</p>
+                    <p id="card-profile-summary" class="text-sm font-extrabold text-bf-forest">Plan Joven Activo • Tammy (20)</p>
                   </div>
                   <span class="w-9 h-9 rounded-2xl bg-bf-mintSoft text-bf-green flex items-center justify-center">
-                    <i data-lucide="credit-card" class="w-5 h-5"></i>
+                    <i data-lucide="sparkles" class="w-5 h-5"></i>
                   </span>
                 </div>
 
-                <!-- Tarjeta Virtual Banner -->
                 <div class="rounded-2xl bg-gradient-to-br from-bf-dark via-bf-forest to-[#185B3C] p-5 text-white mb-4 shadow-md">
                   <div class="flex items-center justify-between text-xs text-white/75 mb-4">
-                    <span class="font-display italic font-extrabold tracking-wider text-white">BETTERFLY CARD</span>
-                    <span>Seguro Vida Activo</span>
+                    <span class="font-display italic font-extrabold tracking-wider text-white">BETTERFLY ONE</span>
+                    <span id="card-dependents-badge">Titular individual</span>
                   </div>
                   <div class="flex items-end justify-between">
                     <div>
-                      <p class="text-[11px] uppercase tracking-wider text-bf-emerald font-bold">Saldo Flexible Disponible</p>
-                      <p class="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">S/ 1,480.00</p>
+                      <p class="text-[11px] uppercase tracking-wider text-bf-emerald font-bold">Billetera Flexible Mensual</p>
+                      <p id="card-flexible-balance" class="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">S/ 1,480.00</p>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-bold">Sin trámites</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-white/15 text-[11px] font-bold">1 sola app</span>
                   </div>
                 </div>
 
-                <!-- Saldos Alimentación y Bienestar -->
                 <div class="grid grid-cols-2 gap-3">
                   <div class="rounded-2xl bg-bf-cream p-3.5 border border-bf-forest/10">
                     <div class="flex items-center justify-between mb-1.5">
                       <span class="w-7 h-7 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center">
                         <i data-lucide="utensils" class="w-3.5 h-3.5"></i>
                       </span>
-                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-bf-dark/40"></i>
+                      <span class="text-[10px] font-bold text-bf-green">Activo</span>
                     </div>
-                    <p class="font-display font-extrabold text-lg text-bf-dark">S/ 920.00</p>
-                    <p class="text-xs font-medium text-bf-dark/65">Alimentación & Comercios</p>
+                    <p id="card-food-balance" class="font-display font-extrabold text-lg text-bf-dark">S/ 920.00</p>
+                    <p id="card-food-label" class="text-xs font-medium text-bf-dark/65">Alimentación & Comercios</p>
                   </div>
 
                   <div class="rounded-2xl bg-bf-cream p-3.5 border border-bf-forest/10">
@@ -516,10 +556,10 @@
                       <span class="w-7 h-7 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center">
                         <i data-lucide="shield-plus" class="w-3.5 h-3.5"></i>
                       </span>
-                      <i data-lucide="arrow-up-right" class="w-3.5 h-3.5 text-bf-dark/40"></i>
+                      <span class="text-[10px] font-bold text-bf-green">Cobertura</span>
                     </div>
-                    <p class="font-display font-extrabold text-lg text-bf-dark">S/ 45,000</p>
-                    <p class="text-xs font-medium text-bf-dark/65">Cobertura Vida Dinámica</p>
+                    <p id="card-life-cover" class="font-display font-extrabold text-lg text-bf-dark">S/ 45,000</p>
+                    <p id="card-life-label" class="text-xs font-medium text-bf-dark/65">Seguro Vida Individual</p>
                   </div>
                 </div>
               </div>
@@ -528,226 +568,159 @@
         </div>
       </section>
 
-      <!-- SECCIÓN: PERSONALIZACIÓN POR ETAPA DE VIDA (HALLAZGO DE ENTREVISTA) -->
+      <!-- SECCIÓN: TODO EN UNA SOLA PLATAFORMA (FILTRADO EXCLUSIVO POR PERFIL ACTIVO) -->
       <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <div>
             <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-xs font-extrabold mb-2">
-              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-bf-green"></i>
-              <span>Personalización por Etapa de Vida</span>
+              <i data-lucide="layers" class="w-3.5 h-3.5 text-bf-green"></i>
+              <span>Todo en una sola plataforma • Servicios Integrados</span>
             </span>
             <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-bf-dark tracking-tight">
-              Beneficios adaptados a lo que realmente valoras
+              Tus beneficios priorizados automáticamente
             </h2>
             <p class="text-sm text-bf-dark/70 mt-1">
-              Filtra tu catálogo según tu perfil para evitar beneficios rígidos y activar lo que más usas.
+              Mostramos exclusivamente lo que genera valor real en tu etapa de vida actual.
             </p>
           </div>
 
-          <!-- FILTRO INTERACTIVO ETAPA DE VIDA -->
+          <!-- FILTRO RÁPIDO COMPLEMENTARIO -->
           <div class="inline-flex flex-wrap items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-bf-forest/15 shadow-sm self-start">
-            <button
-              id="filter-life-all"
-              onclick="filterLifeStage('all')"
-              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-bf-dark text-white"
-            >
-              Todos (6)
-            </button>
             <button
               id="filter-life-young"
               onclick="filterLifeStage('young')"
-              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-bf-dark/75 hover:bg-bf-cream flex items-center gap-1.5"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition bg-bf-dark text-white flex items-center gap-1.5"
             >
-              <span>⚡ Perfil Joven (22–30 años)</span>
+              <span>⚡ Etapa Joven (20–30)</span>
             </button>
             <button
-              id="filter-life-senior"
-              onclick="filterLifeStage('senior')"
+              id="filter-life-family"
+              onclick="filterLifeStage('family')"
               class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-bf-dark/75 hover:bg-bf-cream flex items-center gap-1.5"
             >
-              <span>🛡️ Senior & Familia (35+ años)</span>
+              <span>🛡️ Familia & Hijos (35+)</span>
+            </button>
+            <button
+              id="filter-life-all"
+              onclick="filterLifeStage('all')"
+              class="px-3.5 py-2 rounded-xl text-xs font-extrabold transition text-bf-dark/75 hover:bg-bf-cream"
+            >
+              Todos (6)
             </button>
           </div>
         </div>
 
-        <!-- Banner informativo dinámico del filtro seleccionado -->
-        <div id="lifestage-insight-banner" class="mb-6 bg-white/90 border border-bf-green/25 rounded-2xl px-5 py-3.5 flex items-center justify-between gap-3 text-xs sm:text-sm">
+        <!-- Banner explicativo dinámico -->
+        <div id="lifestage-insight-banner" class="mb-6 bg-white/95 border border-bf-green/30 rounded-2xl px-5 py-3.5 flex items-center justify-between gap-3 text-xs sm:text-sm shadow-sm">
           <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full bg-bf-mintSoft text-bf-green flex items-center justify-center shrink-0">
-              <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+            <span class="w-7 h-7 rounded-full bg-bf-emerald text-bf-dark flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
             </span>
-            <span id="lifestage-insight-text" class="text-bf-dark/80 font-medium">
-              Mostrando el ecosistema completo: bienestar digital inmediato para perfiles jóvenes y protección familiar integral para perfiles senior.
+            <span id="lifestage-insight-text" class="text-bf-dark/85 font-medium">
+              <strong>Perfil activo: Tammy (20 años, sin hijos).</strong> Mostrando únicamente tus beneficios de Smart Fit Plan Black, Descuentos Nike y Betterfly Stay.
             </span>
           </div>
         </div>
 
-        <!-- GRID DE BENEFICIOS FILTRABLES POR ETAPA DE VIDA -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          <!-- Tarjeta 1: Telemedicina Familiar & Savia (Senior / Familia + Todos) -->
-          <div data-stage="senior" class="benefit-card bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 flex flex-col justify-between hover:shadow-lg transition">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-800 text-[11px] font-extrabold">🛡️ Prioridad Familia / 35+</span>
-                <span class="text-[11px] font-bold text-bf-green">Uso directo sin trámites</span>
-              </div>
-              <div class="bg-bf-cream rounded-2xl p-4 mb-5 border border-bf-forest/5 space-y-2.5">
-                <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm">
-                  <div class="w-10 h-10 rounded-full bg-pink-500 text-white flex items-center justify-center shrink-0">
-                    <i data-lucide="heart-handshake" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <p class="text-xs font-extrabold text-bf-dark">Telemedicina Familiar Savia</p>
-                    <p class="text-[11px] text-bf-dark/65">Pediatría y medicina general 24/7 para ti e hijos</p>
-                  </div>
-                </div>
-                <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm">
-                  <div class="w-10 h-10 rounded-full bg-bf-forest text-bf-emerald flex items-center justify-center shrink-0">
-                    <i data-lucide="shield-check" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <p class="text-xs font-extrabold text-bf-dark">Seguro de Vida Dinámico</p>
-                    <p class="text-[11px] text-bf-dark/65">Crece gratis con tus hábitos saludables</p>
-                  </div>
-                </div>
-              </div>
-              <h3 class="font-display font-extrabold text-xl text-bf-dark mb-1.5">Protección Familiar & Salud</h3>
-              <p class="text-xs sm:text-sm text-bf-dark/70 leading-relaxed">
-                Respaldo médico inmediato y cobertura de vida para quienes priorizan la tranquilidad de su hogar sin burocracia.
-              </p>
-            </div>
-            <button
-              onclick="navigateTo('lifetwin')"
-              class="mt-5 w-full py-2.5 px-4 rounded-full bg-bf-mintSoft hover:bg-bf-emerald text-bf-forest font-extrabold text-xs transition"
-            >
-              Consultar con Life Twin IA →
-            </button>
-          </div>
-
-          <!-- Tarjeta 2: Bienestar Mental & Actividad Física (Joven 22-30) -->
+        <!-- GRID DE BENEFICIOS (MUESTRA SOLO LOS DEL PERFIL ACTIVO) -->
+        <div id="benefits-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Tarjeta A: Smart Fit con Logo Grande y Visible (Tammy 20) -->
           <div data-stage="young" class="benefit-card bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 flex flex-col justify-between hover:shadow-lg transition">
             <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-[11px] font-extrabold">⚡ Top Perfil Joven (22–30)</span>
-                <span class="text-[11px] font-bold text-bf-green">+400 BetterCoins/sem</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="stage-priority-badge px-2.5 py-1 rounded-full bg-bf-emerald text-bf-dark text-[11px] font-extrabold">★ Prioritario para Tammy (20)</span>
+                <span class="text-[11px] font-bold text-bf-green">+400 BC/sem</span>
               </div>
-              <div class="bg-bf-cream rounded-2xl p-4 mb-5 border border-bf-forest/5 space-y-2.5">
-                <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm">
-                  <div class="w-10 h-10 rounded-full bg-orange-500 text-white flex items-center justify-center shrink-0">
-                    <i data-lucide="sun" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <p class="text-xs font-extrabold text-bf-dark">Psicología & Headspace</p>
-                    <p class="text-[11px] text-bf-dark/65">Sesiones de salud mental y mindfulness on-demand</p>
+              <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bf-cream border border-bf-forest/10 text-[11px] font-semibold text-bf-forest">
+                <i data-lucide="plug-zap" class="w-3 h-3 text-bf-green"></i>
+                <span>Integrado: Red Smart Fit Multisede</span>
+              </div>
+              <div class="bg-bf-cream rounded-2xl p-5 mb-4 border border-bf-forest/5 flex flex-col items-center justify-center text-center min-h-[175px] relative">
+                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#1C1C1C] text-[#FFB800] text-[10px] font-extrabold tracking-wide">PLAN BLACK</span>
+                <!-- Logo Smart Fit Grande y Destacado -->
+                <div class="px-6 py-4 rounded-2xl bg-[#1C1C1C] shadow-lg border-[3px] border-[#FFB800] flex items-center gap-3 mt-3 mb-3 transform hover:scale-105 transition">
+                  <svg class="w-10 h-10 shrink-0" viewBox="0 0 36 36" fill="none">
+                    <circle cx="18" cy="18" r="16" fill="#FFB800"/>
+                    <path d="M12 22.5C13.5 24 16 24.5 18.5 24C21.5 23.4 23 21.5 22.5 19.5C22 17.5 19.5 17.2 17 16.7C14.8 16.2 13.5 15.3 13.8 13.8C14.1 12.2 16 11.4 18.4 11.7C20.4 12 21.8 12.8 22.6 13.8" stroke="#1C1C1C" stroke-width="3.4" stroke-linecap="round"/>
+                  </svg>
+                  <div class="flex items-baseline tracking-tight leading-none">
+                    <span class="font-display font-extrabold text-2xl sm:text-3xl text-white">smart</span>
+                    <span class="font-display font-extrabold text-2xl sm:text-3xl text-[#FFB800] ml-1">fit</span>
                   </div>
                 </div>
-                <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm">
-                  <div class="w-10 h-10 rounded-full bg-emerald-600 text-white flex items-center justify-center shrink-0">
-                    <i data-lucide="dumbbell" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <p class="text-xs font-extrabold text-bf-dark">Red Fitness & Retos Pasos</p>
-                    <p class="text-[11px] text-bf-dark/65">Acceso flexible a gimnasios y apps deportivas</p>
-                  </div>
-                </div>
+                <p class="font-display font-extrabold text-xs text-bf-dark">
+                  Acceso libre a +1,400 sedes en Latinoamérica
+                </p>
               </div>
-              <h3 class="font-display font-extrabold text-xl text-bf-dark mb-1.5">Salud Mental & Fitness Digital</h3>
+              <h3 class="font-display font-extrabold text-xl text-bf-dark mb-1.5">Fitness & Entrenamiento Smart Fit</h3>
               <p class="text-xs sm:text-sm text-bf-dark/70 leading-relaxed">
-                Beneficios inmediatos desde el celular que convierten cada entrenamiento o sesión de meditación en recompensas reales.
+                Entrena sin límites en cualquier sede Smart Fit, invita a un amigo y convierte cada entrenamiento en BetterCoins al instante.
               </p>
             </div>
             <button
-              onclick="navigateTo('stay')"
+              onclick="showToast('¡Pase Smart Fit Plan Black activado para Tammy! (+400 BC/sem)', 'success')"
               class="mt-5 w-full py-2.5 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs transition"
             >
-              Sumar pasos en Stay →
+              Activar Pase Smart Fit →
             </button>
           </div>
 
-          <!-- Tarjeta 3: Descuentos Inmediatos en Comercios (Joven 22-30) -->
+          <!-- Tarjeta B: Descuentos Inmediatos con Logo Nike Grande y Visible (Tammy 20) -->
           <div data-stage="young" class="benefit-card bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 flex flex-col justify-between hover:shadow-lg transition">
             <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-800 text-[11px] font-extrabold">⚡ Top Perfil Joven (22–30)</span>
-                <span class="text-[11px] font-bold text-pink-600">Canje instantáneo</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="stage-priority-badge px-2.5 py-1 rounded-full bg-bf-emerald text-bf-dark text-[11px] font-extrabold">★ Prioritario para Tammy (20)</span>
+                <span class="text-[11px] font-bold text-pink-600">Uso diario</span>
               </div>
-              <div class="bg-bf-cream rounded-2xl p-5 mb-5 border border-bf-forest/5 flex flex-col items-center justify-center text-center min-h-[156px] relative">
-                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[11px] font-extrabold">%</span>
-                <p class="font-display font-extrabold text-sm text-bf-dark mb-2.5">
-                  ¡20% OFF en Nike, Cafeterías & Cine!
+              <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bf-cream border border-bf-forest/10 text-[11px] font-semibold text-bf-forest">
+                <i data-lucide="plug-zap" class="w-3 h-3 text-bf-green"></i>
+                <span>Integrado: Club Comercios + Delivery</span>
+              </div>
+              <div class="bg-bf-cream rounded-2xl p-5 mb-4 border border-bf-forest/5 flex flex-col items-center justify-center text-center min-h-[175px] relative">
+                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-pink-500 text-white text-[11px] font-extrabold">20% OFF</span>
+                <p class="font-display font-extrabold text-sm text-bf-dark mt-2 mb-3">
+                  ¡Descuentos en Nike, Cafeterías & Cine!
                 </p>
-                <div class="w-14 h-14 rounded-full bg-white shadow-md border-4 border-bf-emerald flex items-center justify-center">
-                  <span class="font-display italic font-black text-xs tracking-tighter text-bf-dark">NIKE</span>
+                <!-- Logo Nike Grande con Swoosh y Tipografía -->
+                <div class="w-24 h-24 rounded-full bg-white shadow-lg border-4 border-bf-emerald flex flex-col items-center justify-center transform hover:scale-105 transition">
+                  <span class="font-display italic font-black text-lg tracking-tighter text-[#111111] leading-none">NIKE</span>
+                  <svg class="w-12 h-5 text-[#111111] -mt-0.5" viewBox="0 0 100 36" fill="currentColor">
+                    <path d="M26.5 31.2c-4.8 1.5-9.1 1.4-12.2-.5-3.4-2.1-4.8-6.4-3.5-11.5.9-3.6 3.1-7.6 6.2-11.4-1.3 3.4-1.6 6.5-.8 8.8 1.1 3.1 4.4 4.7 9.4 4.3 4.6-.4 10.6-2 18.2-4.6L94 0 38.6 26.8c-4.5 2.1-8.5 3.6-12.1 4.4z"/>
+                  </svg>
                 </div>
               </div>
-              <h3 class="font-display font-extrabold text-xl text-bf-dark mb-1.5">Descuentos & Recompensas</h3>
+              <h3 class="font-display font-extrabold text-xl text-bf-dark mb-1.5">Descuentos & Estilo de Vida</h3>
               <p class="text-xs sm:text-sm text-bf-dark/70 leading-relaxed">
-                Ahorro directo en comercios aliados, transporte, restaurantes y escapadas de fin de semana sin esperar fin de mes.
+                Ahorro instantáneo en marcas deportivas, entretenimiento, cafeterías y movilidad urbana sin trámites administrativos.
               </p>
             </div>
             <button
-              onclick="showToast('¡Cupón NIKE-ISIL20 activado en tu billetera Betterfly!', 'success')"
+              onclick="showToast('¡Cupón NIKE-20 activado en tu billetera Betterfly!', 'success')"
               class="mt-5 w-full py-2.5 px-4 rounded-full bg-bf-emerald hover:bg-bf-emeraldHover text-bf-dark font-extrabold text-xs transition"
             >
               Canjear cupón ahora
             </button>
           </div>
 
-          <!-- Tarjeta 4: Respaldo Financiero & Ahorro (Senior / Familia) -->
-          <div data-stage="senior" class="benefit-card bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 flex flex-col justify-between hover:shadow-lg transition">
-            <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-full bg-sky-50 text-sky-800 text-[11px] font-extrabold">🛡️ Prioridad Familia / 35+</span>
-                <span class="text-[11px] font-bold text-bf-green">Cero fricción</span>
-              </div>
-              <div class="bg-bf-cream rounded-2xl p-4 mb-5 border border-bf-forest/5 space-y-2.5">
-                <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm">
-                  <div class="w-10 h-10 rounded-full bg-emerald-100 text-bf-forest flex items-center justify-center shrink-0">
-                    <i data-lucide="piggy-bank" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <p class="text-xs font-extrabold text-bf-dark">Fondo de Emergencia & Adelantos</p>
-                    <p class="text-[11px] text-bf-dark/65">Liquidez inmediata ante imprevistos familiares</p>
-                  </div>
-                </div>
-                <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-sm">
-                  <div class="w-10 h-10 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
-                    <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    <p class="text-xs font-extrabold text-bf-dark">Busuu & Educación Continua</p>
-                    <p class="text-[11px] text-bf-dark/65">Licencias de idiomas compartibles con tu familia</p>
-                  </div>
-                </div>
-              </div>
-              <h3 class="font-display font-extrabold text-xl text-bf-dark mb-1.5">Respaldo Financiero Familiar</h3>
-              <p class="text-xs sm:text-sm text-bf-dark/70 leading-relaxed">
-                Herramientas de ahorro automático, educación financiera y liquidez rápida para proteger el presupuesto del hogar.
-              </p>
-            </div>
-            <button
-              onclick="showToast('Simulador de respaldo financiero habilitado para tu cuenta.', 'info')"
-              class="mt-5 w-full py-2.5 px-4 rounded-full bg-bf-mintSoft hover:bg-bf-emerald text-bf-forest font-extrabold text-xs transition"
-            >
-              Ver cobertura financiera
-            </button>
-          </div>
-
-          <!-- Tarjeta 5: Betterfly Stay (Ambos perfiles) -->
+          <!-- Tarjeta C: Betterfly Stay (Tammy 20) -->
           <div data-stage="young" class="benefit-card bg-gradient-to-br from-white to-bf-mintSoft/70 rounded-3xl p-6 shadow-card border border-bf-green/25 flex flex-col justify-between hover:shadow-lg transition">
             <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-full bg-rose-100 text-bf-airbnb text-[11px] font-extrabold">Alianza Airbnb</span>
-                <span class="text-[11px] font-bold text-bf-forest">Hasta 20% OFF</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="stage-priority-badge px-2.5 py-1 rounded-full bg-bf-emerald text-bf-dark text-[11px] font-extrabold">★ Prioritario para Tammy (20)</span>
+                <span class="text-[11px] font-bold text-bf-airbnb">Airbnb</span>
+              </div>
+              <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-bf-forest/10 text-[11px] font-semibold text-bf-forest">
+                <i data-lucide="plug-zap" class="w-3 h-3 text-bf-airbnb"></i>
+                <span>Integrado: Airbnb + Seguro Viaje</span>
               </div>
               <h3 class="font-display font-extrabold text-xl text-bf-forest mb-2">Betterfly Stay</h3>
               <p class="text-xs sm:text-sm text-bf-dark/75 leading-relaxed mb-4">
-                Convierte tus pasos y hábitos saludables en BetterCoins y desbloquea descuentos exclusivos en alojamientos verificados en Airbnb.
+                Convierte tus pasos y hábitos saludables en BetterCoins y desbloquea descuentos de hasta 20% OFF en alojamientos Airbnb (escapadas o viajes familiares).
               </p>
               <div class="bg-white/90 rounded-2xl p-3.5 border border-bf-forest/10 text-xs space-y-1">
                 <div class="flex justify-between font-bold">
-                  <span class="text-bf-dark/65">Saldo actual:</span>
-                  <span class="text-bf-forest">1,450 BetterCoins</span>
+                  <span class="text-bf-dark/65">Tus BetterCoins:</span>
+                  <span id="card-stay-coins-mini" class="text-bf-forest">1,450 BC</span>
                 </div>
                 <div class="flex justify-between font-bold">
                   <span class="text-bf-dark/65">Beneficio activo:</span>
@@ -764,25 +737,118 @@
             </button>
           </div>
 
-          <!-- Tarjeta 6: Betterfly Life Twin IA (Senior / Familia + Todos) -->
-          <div data-stage="senior" class="benefit-card bg-gradient-to-br from-white to-emerald-50 rounded-3xl p-6 shadow-card border border-bf-emerald/40 flex flex-col justify-between hover:shadow-lg transition">
+          <!-- Tarjeta D: Clínica Maison de Santé Pediatría con Logo Grande (Valeria 40 con hijos) -->
+          <div data-stage="family" class="benefit-card hidden bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 flex flex-col justify-between hover:shadow-lg transition">
             <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="px-2.5 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-[11px] font-extrabold">IA Medicina Preventiva</span>
-                <span class="text-[11px] font-bold text-bf-green">24/7 Activo</span>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="stage-priority-badge px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 text-[11px] font-extrabold">🛡️ Prioritario Familia (40+)</span>
+                <span class="text-[11px] font-bold text-bf-green">Titular + 2 hijos</span>
               </div>
-              <h3 class="font-display font-extrabold text-xl text-bf-forest mb-2">Betterfly Life Twin</h3>
+              <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bf-cream border border-bf-forest/10 text-[11px] font-semibold text-bf-forest">
+                <i data-lucide="plug-zap" class="w-3 h-3 text-bf-green"></i>
+                <span>Integrado: Clínica Maison de Santé</span>
+              </div>
+              <div class="bg-bf-cream rounded-2xl p-5 mb-4 border border-bf-forest/5 flex flex-col items-center justify-center text-center min-h-[175px] relative">
+                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#004A8F] text-white text-[10px] font-extrabold tracking-wide">PEDIATRÍA 24/7</span>
+                <!-- Logo Grande Clínica Maison de Santé -->
+                <div class="px-5 py-3.5 rounded-2xl bg-white shadow-lg border-[3px] border-[#004A8F] flex items-center gap-3 mt-3 mb-2.5 transform hover:scale-105 transition">
+                  <div class="w-11 h-11 rounded-xl bg-[#004A8F] flex items-center justify-center shrink-0 relative">
+                    <svg class="w-7 h-7" viewBox="0 0 32 32" fill="none">
+                      <rect x="13" y="4" width="6" height="24" rx="1.5" fill="#FFFFFF"/>
+                      <rect x="4" y="13" width="24" height="6" rx="1.5" fill="#FFFFFF"/>
+                      <circle cx="16" cy="16" r="2.8" fill="#E30613"/>
+                    </svg>
+                  </div>
+                  <div class="text-left leading-tight">
+                    <span class="block text-[10px] font-extrabold uppercase tracking-widest text-[#E30613]">CLÍNICA</span>
+                    <span class="block font-display font-extrabold text-base sm:text-lg text-[#004A8F] tracking-tight">Maison de Santé</span>
+                    <span class="block text-[10px] font-bold text-slate-600">Especialidad Pediatría</span>
+                  </div>
+                </div>
+                <p class="font-display font-extrabold text-xs text-bf-dark">
+                  Consultas pediátricas presenciales y telemedicina
+                </p>
+              </div>
+              <h3 class="font-display font-extrabold text-xl text-bf-dark mb-1.5">Pediatría Clínica Maison de Santé</h3>
+              <p class="text-xs sm:text-sm text-bf-dark/70 leading-relaxed">
+                Atención pediátrica prioritaria, control de niño sano y emergencias infantiles para tus 2 hijos sin trámites ni esperas.
+              </p>
+            </div>
+            <button
+              onclick="navigateTo('lifetwin')"
+              class="mt-5 w-full py-2.5 px-4 rounded-full bg-[#004A8F] hover:bg-[#00366B] text-white font-extrabold text-xs transition"
+            >
+              Agendar Pediatría Maison de Santé →
+            </button>
+          </div>
+
+          <!-- Tarjeta E: MAPFRE Seguro de Vida con Retorno con Logo Grande (Valeria 40 con hijos) -->
+          <div data-stage="family" class="benefit-card hidden bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="stage-priority-badge px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 text-[11px] font-extrabold">🛡️ Prioritario Familia (40+)</span>
+                <span class="text-[11px] font-bold text-[#D81E05]">100% Retorno</span>
+              </div>
+              <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-bf-cream border border-bf-forest/10 text-[11px] font-semibold text-bf-forest">
+                <i data-lucide="plug-zap" class="w-3 h-3 text-[#D81E05]"></i>
+                <span>Integrado: MAPFRE Vida + Ahorro</span>
+              </div>
+              <div class="bg-bf-cream rounded-2xl p-5 mb-4 border border-bf-forest/5 flex flex-col items-center justify-center text-center min-h-[175px] relative">
+                <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-bf-dark text-bf-emerald text-[10px] font-extrabold tracking-wide">CON RETORNO</span>
+                <!-- Logo Grande MAPFRE -->
+                <div class="px-6 py-3.5 rounded-2xl bg-[#D81E05] shadow-lg border-[3px] border-white flex items-center gap-3 mt-3 mb-2.5 transform hover:scale-105 transition">
+                  <div class="w-10 h-10 rounded-full bg-white flex items-center justify-center shrink-0">
+                    <svg class="w-7 h-7" viewBox="0 0 36 36" fill="none">
+                      <path d="M18 4C16.2 9 11 11.5 11 17C11 20.5 13.8 23.2 16.8 23.8V29.5H19.2V23.8C22.2 23.2 25 20.5 25 17C25 11.5 19.8 9 18 4Z" fill="#D81E05"/>
+                      <path d="M9.5 19C7.5 20.2 7 22.8 8.8 24.5C10.4 26 13.5 25.5 15.8 24.2" stroke="#D81E05" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M26.5 19C28.5 20.2 29 22.8 27.2 24.5C25.6 26 22.5 25.5 20.2 24.2" stroke="#D81E05" stroke-width="2.2" stroke-linecap="round"/>
+                    </svg>
+                  </div>
+                  <div class="text-left leading-none">
+                    <span class="block font-display font-black text-2xl sm:text-3xl tracking-wide text-white">MAPFRE</span>
+                    <span class="block text-[10px] font-extrabold uppercase tracking-wider text-white/95 mt-1">Seguro de Vida con Retorno</span>
+                  </div>
+                </div>
+                <p class="font-display font-extrabold text-xs text-bf-dark">
+                  Protección familiar hasta S/ 120,000 + devolución
+                </p>
+              </div>
+              <h3 class="font-display font-extrabold text-xl text-bf-dark mb-1.5">MAPFRE Seguro de Vida con Retorno</h3>
+              <p class="text-xs sm:text-sm text-bf-dark/70 leading-relaxed">
+                Respalda el futuro educativo de tus hijos y recupera hasta el 100% de tus aportes acumulados al cumplir el plazo contratado.
+              </p>
+            </div>
+            <button
+              onclick="showToast('Póliza MAPFRE Seguro de Vida con Retorno activa para tus 2 hijos.', 'success')"
+              class="mt-5 w-full py-2.5 px-4 rounded-full bg-[#D81E05] hover:bg-[#B51804] text-white font-extrabold text-xs transition"
+            >
+              Ver Póliza & Retorno MAPFRE →
+            </button>
+          </div>
+
+          <!-- Tarjeta F: Betterfly Life Twin IA (Valeria 40 con hijos) -->
+          <div data-stage="family" class="benefit-card hidden bg-gradient-to-br from-white to-emerald-50 rounded-3xl p-6 shadow-card border border-bf-emerald/40 flex flex-col justify-between hover:shadow-lg transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="stage-priority-badge px-2.5 py-1 rounded-full bg-sky-100 text-sky-900 text-[11px] font-extrabold">🛡️ Prioritario Familia (40+)</span>
+                <span class="text-[11px] font-bold text-bf-green">IA Preventiva</span>
+              </div>
+              <div class="mb-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-bf-forest/10 text-[11px] font-semibold text-bf-forest">
+                <i data-lucide="plug-zap" class="w-3 h-3 text-bf-green"></i>
+                <span>Integrado: Triaje Clínico + Maison de Santé</span>
+              </div>
+              <h3 class="font-display font-extrabold text-xl text-bf-forest mb-2">Betterfly Life Twin IA</h3>
               <p class="text-xs sm:text-sm text-bf-dark/75 leading-relaxed mb-4">
-                Tu gemelo digital médico que interpreta chequeos preventivos, previene fatiga laboral y te conecta al instante con especialistas.
+                Asistente médico con IA que adapta sus recomendaciones a tu etapa de vida: desde manejo de estrés hasta triaje pediátrico y chequeos preventivos.
               </p>
               <div class="bg-white/90 rounded-2xl p-3.5 border border-bf-forest/10 text-xs space-y-1">
                 <div class="flex justify-between font-bold">
-                  <span class="text-bf-dark/65">Sincronización:</span>
-                  <span class="text-bf-forest">10,450 pasos hoy</span>
+                  <span class="text-bf-dark/65">Modo activo:</span>
+                  <span id="card-lifetwin-mode" class="text-bf-forest">Pediatría & Familia</span>
                 </div>
                 <div class="flex justify-between font-bold">
-                  <span class="text-bf-dark/65">Triaje clínico IA:</span>
-                  <span class="text-bf-green">Disponible ahora</span>
+                  <span class="text-bf-dark/65">Derivación médica:</span>
+                  <span class="text-bf-green">Directa en 1 clic</span>
                 </div>
               </div>
             </div>
@@ -799,7 +865,7 @@
     </main>
 
     <!-- ===================================================================
-         PANTALLA 3: VISTA DE BETTERFLY STAY (ALIANZA BETTERFLY X AIRBNB)
+         PANTALLA 3: BETTERFLY STAY (ALIANZA BETTERFLY X AIRBNB CON FOTOS)
     ==================================================================== -->
     <main id="view-stay" class="hidden flex-1 view-enter">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -809,7 +875,7 @@
             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-bf-dark hover:text-white text-bf-dark text-xs font-bold border border-bf-forest/15 shadow-sm transition"
           >
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span>Volver a Servicios</span>
+            <span>Volver a Mi Bienestar</span>
           </button>
 
           <div class="flex items-center gap-2 bg-white px-4 py-2 rounded-full border border-bf-forest/10 shadow-sm">
@@ -830,7 +896,7 @@
               BETTERFLY STAY
             </h1>
             <p class="text-sm sm:text-base text-bf-dark/70 mt-2">
-              Transforma tus hábitos saludables diarios en BetterCoins y desbloquea descuentos exclusivos en alojamientos de Airbnb.
+              Transforma tus hábitos saludables diarios en BetterCoins y desbloquea descuentos exclusivos en alojamientos de Airbnb (escapadas personales o familiares).
             </p>
           </div>
 
@@ -952,7 +1018,7 @@
                     ¡20% OFF DESBLOQUEADO!
                   </p>
                   <p class="text-xs text-white/75 mt-1">
-                    Listo para aplicar en cabañas, playa o escapadas de bienestar.
+                    Listo para aplicar en cabañas, playa o escapadas familiares.
                   </p>
                   <div id="redeemed-coupon-box" class="hidden mt-3 bg-white/15 backdrop-blur rounded-xl p-2.5 border border-bf-emerald/40 flex items-center justify-between">
                     <div>
@@ -986,133 +1052,30 @@
           </div>
         </div>
 
-        <!-- CATÁLOGO DE ALOJAMIENTOS AIRBNB -->
+        <!-- CATÁLOGO DE ALOJAMIENTOS AIRBNB PERSONALIZADO CON FOTOS POR PERFIL -->
         <div id="stay-catalog" class="space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div>
               <h2 class="font-display font-extrabold text-2xl text-bf-dark">Alojamientos destacados Betterfly Stay</h2>
-              <p class="text-xs sm:text-sm text-bf-dark/65">Canjea tus BetterCoins por un cupón directo aplicable en Airbnb.</p>
+              <p id="stay-catalog-subtitle" class="text-xs sm:text-sm text-bf-dark/65">
+                Playas, surf y escapadas jóvenes recomendadas para Tammy (20 años).
+              </p>
             </div>
             <span class="text-xs font-bold text-bf-forest bg-white px-3.5 py-1.5 rounded-full border border-bf-forest/10 self-start">
               Incluye seguro de viaje Betterfly
             </span>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="bg-white rounded-3xl overflow-hidden shadow-card border border-bf-forest/10 flex flex-col justify-between">
-              <div>
-                <div class="h-44 bg-gradient-to-br from-emerald-800 via-bf-forest to-teal-900 p-5 flex flex-col justify-between text-white relative">
-                  <div class="flex justify-between items-start">
-                    <span class="px-3 py-1 rounded-full bg-bf-emerald text-bf-dark text-xs font-extrabold">20% OFF</span>
-                    <span class="px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-xs font-bold">★ 4.96</span>
-                  </div>
-                  <div>
-                    <p class="text-xs text-bf-emerald font-bold uppercase">Escapada Naturaleza</p>
-                    <h3 class="font-display font-extrabold text-lg">Lodge Valle Sagrado & Spa</h3>
-                  </div>
-                </div>
-                <div class="p-5 space-y-2">
-                  <p class="text-xs text-bf-dark/65 flex items-center gap-1.5">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-bf-green"></i> Urubamba, Cusco • 2 huéspedes
-                  </p>
-                  <div class="flex items-baseline justify-between pt-2">
-                    <div>
-                      <span class="text-xs line-through text-bf-dark/40">S/ 450 / noche</span>
-                      <p class="font-display font-extrabold text-xl text-bf-dark">S/ 360 <span class="text-xs font-normal text-bf-dark/60">/ noche</span></p>
-                    </div>
-                    <span class="text-xs font-extrabold text-bf-forest bg-bf-mintSoft px-2.5 py-1 rounded-lg">500 BC</span>
-                  </div>
-                </div>
-              </div>
-              <div class="px-5 pb-5">
-                <button
-                  onclick="redeemStay('Lodge Valle Sagrado & Spa', 500, 'BFLY-VALLE20')"
-                  class="w-full py-3 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs transition flex items-center justify-center gap-2"
-                >
-                  <i data-lucide="ticket" class="w-4 h-4 text-bf-emerald"></i>
-                  <span>Canjear Estadía (500 BC)</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-3xl overflow-hidden shadow-card border border-bf-forest/10 flex flex-col justify-between">
-              <div>
-                <div class="h-44 bg-gradient-to-br from-sky-800 via-cyan-900 to-bf-forest p-5 flex flex-col justify-between text-white relative">
-                  <div class="flex justify-between items-start">
-                    <span class="px-3 py-1 rounded-full bg-bf-emerald text-bf-dark text-xs font-extrabold">20% OFF</span>
-                    <span class="px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-xs font-bold">★ 4.92</span>
-                  </div>
-                  <div>
-                    <p class="text-xs text-bf-emerald font-bold uppercase">Desconexión Costera</p>
-                    <h3 class="font-display font-extrabold text-lg">Casa Frente al Mar & Yoga Deck</h3>
-                  </div>
-                </div>
-                <div class="p-5 space-y-2">
-                  <p class="text-xs text-bf-dark/65 flex items-center gap-1.5">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-bf-green"></i> Máncora, Piura • 4 huéspedes
-                  </p>
-                  <div class="flex items-baseline justify-between pt-2">
-                    <div>
-                      <span class="text-xs line-through text-bf-dark/40">S/ 550 / noche</span>
-                      <p class="font-display font-extrabold text-xl text-bf-dark">S/ 440 <span class="text-xs font-normal text-bf-dark/60">/ noche</span></p>
-                    </div>
-                    <span class="text-xs font-extrabold text-bf-forest bg-bf-mintSoft px-2.5 py-1 rounded-lg">700 BC</span>
-                  </div>
-                </div>
-              </div>
-              <div class="px-5 pb-5">
-                <button
-                  onclick="redeemStay('Casa Frente al Mar & Yoga Deck', 700, 'BFLY-COSTA20')"
-                  class="w-full py-3 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs transition flex items-center justify-center gap-2"
-                >
-                  <i data-lucide="ticket" class="w-4 h-4 text-bf-emerald"></i>
-                  <span>Canjear Estadía (700 BC)</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-3xl overflow-hidden shadow-card border border-bf-forest/10 flex flex-col justify-between">
-              <div>
-                <div class="h-44 bg-gradient-to-br from-amber-800 via-stone-800 to-bf-dark p-5 flex flex-col justify-between text-white relative">
-                  <div class="flex justify-between items-start">
-                    <span class="px-3 py-1 rounded-full bg-bf-emerald text-bf-dark text-xs font-extrabold">15% OFF</span>
-                    <span class="px-2.5 py-1 rounded-full bg-black/30 backdrop-blur text-xs font-bold">★ 4.98</span>
-                  </div>
-                  <div>
-                    <p class="text-xs text-bf-emerald font-bold uppercase">Retiro Rural</p>
-                    <h3 class="font-display font-extrabold text-lg">Eco-Lodge Viñedos & Descanso</h3>
-                  </div>
-                </div>
-                <div class="p-5 space-y-2">
-                  <p class="text-xs text-bf-dark/65 flex items-center gap-1.5">
-                    <i data-lucide="map-pin" class="w-3.5 h-3.5 text-bf-green"></i> Paracas, Ica • 2 huéspedes
-                  </p>
-                  <div class="flex items-baseline justify-between pt-2">
-                    <div>
-                      <span class="text-xs line-through text-bf-dark/40">S/ 380 / noche</span>
-                      <p class="font-display font-extrabold text-xl text-bf-dark">S/ 323 <span class="text-xs font-normal text-bf-dark/60">/ noche</span></p>
-                    </div>
-                    <span class="text-xs font-extrabold text-bf-forest bg-bf-mintSoft px-2.5 py-1 rounded-lg">400 BC</span>
-                  </div>
-                </div>
-              </div>
-              <div class="px-5 pb-5">
-                <button
-                  onclick="redeemStay('Eco-Lodge Viñedos & Descanso', 400, 'BFLY-PARACAS15')"
-                  class="w-full py-3 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs transition flex items-center justify-center gap-2"
-                >
-                  <i data-lucide="ticket" class="w-4 h-4 text-bf-emerald"></i>
-                  <span>Canjear Estadía (400 BC)</span>
-                </button>
-              </div>
-            </div>
+          <!-- Grid dinámico con fotografías reales + ilustración panorámica de respaldo -->
+          <div id="stay-catalog-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Se renderiza dinámicamente mediante renderStayCatalog() -->
           </div>
         </div>
       </div>
     </main>
 
     <!-- ===================================================================
-         PANTALLA 4: BETTERFLY LIFE TWIN (CHAT CON IA ESPECIALIZADA EN MEDICINA)
+         PANTALLA 4: BETTERFLY LIFE TWIN (IA ADAPTADA A PERFIL Y FAMILIA)
     ==================================================================== -->
     <main id="view-lifetwin" class="hidden flex-1 view-enter">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
@@ -1122,12 +1085,12 @@
             class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-bf-dark hover:text-white text-bf-dark text-xs font-bold border border-bf-forest/15 shadow-sm transition"
           >
             <i data-lucide="arrow-left" class="w-4 h-4"></i>
-            <span>Volver a Servicios</span>
+            <span>Volver a Mi Bienestar</span>
           </button>
 
           <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-bf-mintSoft border border-bf-green/30 text-bf-forest text-xs font-extrabold">
             <span class="w-2 h-2 rounded-full bg-bf-green animate-ping"></span>
-            <span>IA Médica Preventiva • Conectada a Savia</span>
+            <span id="lifetwin-context-badge">Contexto IA: Tammy (20 años • Salud Preventiva)</span>
           </div>
         </div>
 
@@ -1142,7 +1105,7 @@
                 Betterfly <span class="italic text-bf-green">Life Twin</span>
               </h1>
               <p class="text-sm text-bf-dark/75 mt-2 leading-relaxed">
-                Un gemelo digital de bienestar con IA especializada en medicina preventiva que aprende de los objetivos, hábitos y uso de beneficios del colaborador para anticiparse a sus necesidades.
+                Aprende de tu perfil, edad y composición familiar para anticiparse a tus necesidades: desde manejo de estrés hasta triaje pediátrico para tus hijos.
               </p>
             </div>
 
@@ -1153,15 +1116,15 @@
               <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-2.5">
                 <div class="bg-white p-3 rounded-xl border border-bf-forest/5 flex items-center gap-2.5">
                   <span class="w-8 h-8 rounded-lg bg-bf-mintSoft text-bf-green flex items-center justify-center shrink-0">
-                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                    <i data-lucide="user-check" class="w-4 h-4"></i>
                   </span>
-                  <span class="text-xs font-bold text-bf-dark leading-tight">1. Aprende de ti</span>
+                  <span class="text-xs font-bold text-bf-dark leading-tight">1. Conoce tu etapa</span>
                 </div>
                 <div class="bg-white p-3 rounded-xl border border-bf-forest/5 flex items-center gap-2.5">
                   <span class="w-8 h-8 rounded-lg bg-bf-mintSoft text-bf-green flex items-center justify-center shrink-0">
                     <i data-lucide="calendar-check" class="w-4 h-4"></i>
                   </span>
-                  <span class="text-xs font-bold text-bf-dark leading-tight">2. Anticipa necesidades</span>
+                  <span class="text-xs font-bold text-bf-dark leading-tight">2. Anticipa riesgos</span>
                 </div>
                 <div class="bg-white p-3 rounded-xl border border-bf-forest/5 flex items-center gap-2.5">
                   <span class="w-8 h-8 rounded-lg bg-bf-mintSoft text-bf-green flex items-center justify-center shrink-0">
@@ -1189,7 +1152,7 @@
                   </span>
                   <div>
                     <h4 class="text-xs font-extrabold text-bf-dark">Bienestar personalizado</h4>
-                    <p class="text-[11px] text-bf-dark/70 mt-0.5">Recomendaciones médicas y de hábitos según tus metas y biometría.</p>
+                    <p class="text-[11px] text-bf-dark/70 mt-0.5">Orientación adaptada a tu edad, hábitos y núcleo familiar.</p>
                   </div>
                 </div>
 
@@ -1198,18 +1161,8 @@
                     <i data-lucide="zap" class="w-4 h-4"></i>
                   </span>
                   <div>
-                    <h4 class="text-xs font-extrabold text-bf-dark">Experiencia proactiva</h4>
-                    <p class="text-[11px] text-bf-dark/70 mt-0.5">Te sugiere acciones preventivas y consultas en el momento ideal.</p>
-                  </div>
-                </div>
-
-                <div class="bg-bf-mintSoft/50 p-3.5 rounded-2xl border border-bf-green/15 flex items-start gap-3">
-                  <span class="w-8 h-8 rounded-full bg-white text-bf-green flex items-center justify-center shrink-0 shadow-sm">
-                    <i data-lucide="sprout" class="w-4 h-4"></i>
-                  </span>
-                  <div>
-                    <h4 class="text-xs font-extrabold text-bf-dark">Mayor impacto</h4>
-                    <p class="text-[11px] text-bf-dark/70 mt-0.5">Promueve hábitos sostenibles y bienestar integral (físico, mental y financiero).</p>
+                    <h4 class="text-xs font-extrabold text-bf-dark">Triaje inmediato</h4>
+                    <p class="text-[11px] text-bf-dark/70 mt-0.5">Derivación directa a medicina general, psicología o pediatría Maison de Santé.</p>
                   </div>
                 </div>
               </div>
@@ -1240,7 +1193,7 @@
                     <h2 class="font-display font-extrabold text-base sm:text-lg">Life Twin Medical AI</h2>
                     <span class="px-2 py-0.5 rounded-full bg-bf-emerald text-bf-dark text-[10px] font-extrabold">IA MÉDICA</span>
                   </div>
-                  <p class="text-xs text-bf-emerald font-medium">En línea • Especialista en Salud Preventiva y Medicina</p>
+                  <p class="text-xs text-bf-emerald font-medium">En línea • Medicina Preventiva, Psicología & Pediatría</p>
                 </div>
               </div>
 
@@ -1254,52 +1207,19 @@
             </div>
 
             <div id="chat-messages" class="flex-1 p-5 overflow-y-auto chat-scroll space-y-4 bg-bf-cream/45">
-              <div class="flex items-start gap-3 max-w-[90%]">
-                <div class="w-8 h-8 rounded-xl bg-bf-forest text-bf-emerald font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
-                  AI
-                </div>
-                <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-bf-forest/10 text-sm text-bf-dark space-y-2">
-                  <p>
-                    ¡Hola, <strong class="text-bf-forest" id="chat-greeting-name">Tammy</strong>! Soy tu <strong>Betterfly Life Twin</strong>, tu asistente de IA especializado en medicina preventiva y bienestar integral.
-                  </p>
-                  <p class="text-xs text-bf-dark/75">
-                    He sincronizado tus <strong>10,450 pasos</strong> de hoy y tu acceso activo a telemedicina con <strong>Savia</strong>. ¿En qué puedo orientarte hoy?
-                  </p>
-                  <div class="pt-1 flex items-center gap-1.5 text-[11px] text-bf-green font-semibold">
-                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
-                    <span>Orientación médica basada en evidencia • No reemplaza urgencias presenciales</span>
-                  </div>
-                </div>
-              </div>
+              <!-- Se rellena dinámicamente según el perfil activo -->
             </div>
 
-            <div class="px-4 py-2.5 bg-white border-t border-bf-forest/10 flex items-center gap-2 overflow-x-auto no-scrollbar">
-              <span class="text-[11px] font-bold text-bf-dark/50 shrink-0">Consultas rápidas:</span>
-              <button
-                onclick="sendQuickMedicalPrompt('Tengo dolor de cabeza y fatiga visual tras trabajar frente al computador')"
-                class="shrink-0 px-3 py-1.5 rounded-full bg-bf-cream hover:bg-bf-mintSoft border border-bf-forest/15 text-xs font-semibold text-bf-forest transition"
-              >
-                🤕 Dolor de cabeza y fatiga visual
-              </button>
-              <button
-                onclick="sendQuickMedicalPrompt('Quiero mejorar mi calidad de sueño y reducir el estrés laboral')"
-                class="shrink-0 px-3 py-1.5 rounded-full bg-bf-cream hover:bg-bf-mintSoft border border-bf-forest/15 text-xs font-semibold text-bf-forest transition"
-              >
-                😴 Mejorar calidad de sueño
-              </button>
-              <button
-                onclick="sendQuickMedicalPrompt('¿Cómo interpreto mi chequeo preventivo anual (colesterol y glucosa)?')"
-                class="shrink-0 px-3 py-1.5 rounded-full bg-bf-cream hover:bg-bf-mintSoft border border-bf-forest/15 text-xs font-semibold text-bf-forest transition"
-              >
-                🩺 Interpretar chequeo preventivo
-              </button>
+            <!-- Consultas rápidas contextuales según perfil -->
+            <div id="quick-prompts-bar" class="px-4 py-2.5 bg-white border-t border-bf-forest/10 flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <!-- Se rellena dinámicamente según Tammy o Valeria -->
             </div>
 
             <form id="chat-form" class="p-4 bg-white border-t border-bf-forest/10 flex items-center gap-2.5">
               <input
                 type="text"
                 id="chat-input"
-                placeholder="Escribe tus síntomas, dudas médicas o consulta preventiva..."
+                placeholder="Escribe tus síntomas, dudas médicas o consulta familiar..."
                 autocomplete="off"
                 class="flex-1 px-4 py-3 rounded-full bg-bf-cream border border-bf-forest/15 text-sm text-bf-dark focus:outline-none focus:ring-2 focus:ring-bf-emerald focus:bg-white transition"
               />
@@ -1318,7 +1238,7 @@
     </main>
 
     <!-- ===================================================================
-         PANTALLA 5: PANEL EJECUTIVO EMPRESA (DECISOR DE RR.HH. - tmquijandriar@isil.pe)
+         PANTALLA 5: ESCUCHA Y ANALÍTICA RR.HH. (VALOR PARA LA EMPRESA)
     ==================================================================== -->
     <main id="view-company" class="hidden flex-1 view-enter">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
@@ -1330,62 +1250,99 @@
             <div class="space-y-3 max-w-2xl">
               <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-bf-emerald/30 text-bf-emerald text-xs font-extrabold">
                 <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
-                <span>Segmento B2B • Gestión Humana & Bienestar Corporativo</span>
+                <span>Escucha y Analítica • Segmento Cliente Empresarial</span>
               </div>
               <h1 class="font-display font-extrabold text-2xl sm:text-4xl tracking-tight">
-                Panel de Analítica, Adopción y ROI
+                Visibilidad real de bienestar, adopción y retención
               </h1>
               <p class="text-xs sm:text-sm text-white/80 leading-relaxed">
-                Cuenta administradora: <strong class="text-bf-emerald" id="company-admin-email">tmquijandriar@isil.pe</strong> • Planilla activa: <strong>160 colaboradores</strong> (esquema híbrido). Monitorea el impacto real de tus beneficios y justifica la inversión ante Gerencia.
+                Cuenta administradora: <strong class="text-bf-emerald" id="company-admin-email">tmquijandriar@isil.pe</strong> • Planilla activa: <strong>160 colaboradores</strong>. Transformamos beneficios genéricos de baja adopción en decisiones basadas en datos.
               </p>
             </div>
 
-            <!-- Botón de Descarga de Reporte ROI (Solución al dolor de entrevista) -->
             <div class="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
               <button
                 onclick="downloadHRReportCSV()"
                 class="px-6 py-4 rounded-full bg-bf-emerald hover:bg-bf-emeraldHover text-bf-dark font-extrabold text-xs sm:text-sm shadow-glow transition flex items-center justify-center gap-2.5"
               >
                 <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
-                <span>Descargar Reporte Mensual (ROI)</span>
+                <span>Descargar Reporte Analítica (.CSV)</span>
               </button>
               <button
                 onclick="navigateTo('services')"
                 class="px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition flex items-center justify-center gap-2"
               >
                 <i data-lucide="eye" class="w-3.5 h-3.5 text-bf-emerald"></i>
-                <span>Previsualizar vista Colaborador</span>
+                <span>Comparar vistas Tammy (20) vs Valeria (40)</span>
               </button>
+            </div>
+          </div>
+
+          <!-- 4 PILARES DE VALOR PARA LA EMPRESA -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-7 pt-6 border-t border-white/15 relative z-10">
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-bf-emerald text-bf-dark flex items-center justify-center shrink-0">
+                <i data-lucide="users" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <p class="text-xs font-extrabold text-white">Mayor adopción</p>
+                <p class="text-[11px] text-bf-emerald font-bold">+60% uso activo</p>
+              </div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-bf-emerald text-bf-dark flex items-center justify-center shrink-0">
+                <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <p class="text-xs font-extrabold text-white">Decisiones con datos</p>
+                <p class="text-[11px] text-bf-emerald font-bold">Analítica en vivo</p>
+              </div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-bf-emerald text-bf-dark flex items-center justify-center shrink-0">
+                <i data-lucide="heart" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <p class="text-xs font-extrabold text-white">Mejor experiencia</p>
+                <p class="text-[11px] text-bf-emerald font-bold">1 sola plataforma</p>
+              </div>
+            </div>
+            <div class="bg-white/10 backdrop-blur rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-bf-emerald text-bf-dark flex items-center justify-center shrink-0">
+                <i data-lucide="handshake" class="w-4 h-4"></i>
+              </span>
+              <div>
+                <p class="text-xs font-extrabold text-white">Más retención</p>
+                <p class="text-[11px] text-bf-emerald font-bold">-24% rotación</p>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- 3 KPIs PRINCIPALES (RESUELVEN LOS PROBLEMAS DE LA ENTREVISTA) -->
+        <!-- 3 KPIs PRINCIPALES -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <!-- KPI 1: Tasa de adopción -->
           <div class="bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-bf-forest/70">Tasa de Adopción Activa</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-bf-forest/70">Mayor Adopción Activa</span>
               <span class="w-9 h-9 rounded-2xl bg-bf-mintSoft text-bf-green flex items-center justify-center">
                 <i data-lucide="users" class="w-5 h-5"></i>
               </span>
             </div>
             <div class="flex items-baseline gap-2.5">
               <span class="font-display font-extrabold text-4xl text-bf-dark">78.1%</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-bf-mintSoft text-bf-green text-xs font-extrabold">+58% vs. modelo anterior</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-bf-mintSoft text-bf-green text-xs font-extrabold">vs. 18% genérico</span>
             </div>
             <p class="text-xs text-bf-dark/70 leading-relaxed">
-              <strong>125 de 160 colaboradores</strong> usan al menos un beneficio al mes (frente al 18% con convenios tradicionales aislados).
+              Al personalizar por etapa de vida, <strong>125 de 160 colaboradores</strong> usan sus beneficios mensualmente en lugar de dejarlos abandonados.
             </p>
             <div class="w-full h-2.5 bg-bf-cream rounded-full overflow-hidden">
               <div class="h-full bg-bf-emerald rounded-full" style="width: 78.1%"></div>
             </div>
           </div>
 
-          <!-- KPI 2: Beneficios más usados -->
           <div class="bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-bf-forest/70">Distribución de Uso Mensual</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-bf-forest/70">Escucha & Preferencias por Perfil</span>
               <span class="w-9 h-9 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center">
                 <i data-lucide="pie-chart" class="w-5 h-5"></i>
               </span>
@@ -1393,7 +1350,7 @@
             <div class="space-y-2.5 pt-1">
               <div>
                 <div class="flex justify-between text-xs font-bold mb-1">
-                  <span>🩺 Telemedicina Savia & Life Twin</span>
+                  <span>🩺 Pediatría Maison de Santé & MAPFRE (35+)</span>
                   <span class="text-bf-forest">45%</span>
                 </div>
                 <div class="w-full h-2 bg-bf-cream rounded-full overflow-hidden">
@@ -1402,7 +1359,7 @@
               </div>
               <div>
                 <div class="flex justify-between text-xs font-bold mb-1">
-                  <span>🧠 Salud Mental & Fitness (Headspace)</span>
+                  <span>🏋️ Smart Fit & Salud Mental (20–30 años)</span>
                   <span class="text-bf-green">30%</span>
                 </div>
                 <div class="w-full h-2 bg-bf-cream rounded-full overflow-hidden">
@@ -1421,10 +1378,9 @@
             </div>
           </div>
 
-          <!-- KPI 3: Retorno e Impacto en Rotación -->
           <div class="bg-white rounded-3xl p-6 shadow-card border border-bf-forest/10 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-bf-forest/70">Impacto en Retención & Clima</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-bf-forest/70">Más Retención & Simplicidad</span>
               <span class="w-9 h-9 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center">
                 <i data-lucide="trending-up" class="w-5 h-5"></i>
               </span>
@@ -1434,90 +1390,88 @@
               <span class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-bf-forest text-xs font-extrabold">Rotación voluntaria</span>
             </div>
             <p class="text-xs text-bf-dark/70 leading-relaxed">
-              Ahorro estimado de <strong>S/ 38,400 anuales</strong> en costos de reemplazo y consolidación de 4 proveedores en 1 sola plataforma SaaS.
+              Consolidación de <strong>6 proveedores distintos en 1 sola plataforma</strong>, ahorrando horas operativas a RR.HH. y mejorando el clima laboral.
             </p>
             <div class="pt-1 flex items-center gap-2 text-xs font-bold text-bf-green">
               <i data-lucide="check-circle-2" class="w-4 h-4"></i>
-              <span>Onboarding acompañado por Customer Success</span>
+              <span>Un solo contrato y dashboard unificado</span>
             </div>
           </div>
         </div>
 
-        <!-- DETALLE POR SEGMENTO GENERACIONAL Y ONBOARDING -->
+        <!-- TABLA COMPARATIVA POR PERFIL Y ETAPA DE VIDA -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Tabla de adopción por etapa de vida -->
           <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-bf-forest/10 space-y-4">
             <div class="flex items-center justify-between">
               <div>
-                <h2 class="font-display font-extrabold text-xl text-bf-dark">Adopción por Segmento Interno (Etapa de Vida)</h2>
-                <p class="text-xs text-bf-dark/65">Comparativa del comportamiento de tu planilla híbrida de 160 colaboradores.</p>
+                <h2 class="font-display font-extrabold text-xl text-bf-dark">Segmentación Activa por Etapa de Vida</h2>
+                <p class="text-xs text-bf-dark/65">Comparativa directa de cómo cada grupo aprovecha la plataforma.</p>
               </div>
-              <span class="px-3 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-xs font-extrabold">Noviembre 2026</span>
+              <span class="px-3 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-xs font-extrabold">Analítica RR.HH.</span>
             </div>
 
             <div class="overflow-x-auto">
               <table class="w-full text-left border-collapse text-xs sm:text-sm">
                 <thead>
                   <tr class="border-b border-bf-forest/10 text-bf-forest/70 text-[11px] uppercase">
-                    <th class="py-3 pr-3 font-extrabold">Subsegmento</th>
-                    <th class="py-3 px-3 font-extrabold">Colaboradores</th>
+                    <th class="py-3 pr-3 font-extrabold">Perfil / Etapa de Vida</th>
+                    <th class="py-3 px-3 font-extrabold">Dotación</th>
                     <th class="py-3 px-3 font-extrabold">Beneficio más valorado</th>
-                    <th class="py-3 pl-3 font-extrabold text-right">Activación</th>
+                    <th class="py-3 pl-3 font-extrabold text-right">Adopción</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-bf-forest/10">
                   <tr>
-                    <td class="py-3.5 pr-3 font-bold text-bf-dark">⚡ Perfil Joven (22–30 años)</td>
+                    <td class="py-3.5 pr-3 font-bold text-bf-dark">⚡ Jóvenes 20–28 años (Ej. Tammy)</td>
                     <td class="py-3.5 px-3 text-bf-dark/75">92 personas (57.5%)</td>
-                    <td class="py-3.5 px-3 text-bf-dark/80">Descuentos, Fitness & Headspace</td>
-                    <td class="py-3.5 pl-3 text-right font-extrabold text-bf-green">82%</td>
+                    <td class="py-3.5 px-3 text-bf-dark/80">Smart Fit, Nike & Betterfly Stay</td>
+                    <td class="py-3.5 pl-3 text-right font-extrabold text-bf-green">84%</td>
                   </tr>
                   <tr>
-                    <td class="py-3.5 pr-3 font-bold text-bf-dark">🛡️ Senior & Familia (35+ años)</td>
+                    <td class="py-3.5 pr-3 font-bold text-bf-dark">🛡️ Padres/Madres 35+ con hijos (Ej. Valeria)</td>
                     <td class="py-3.5 px-3 text-bf-dark/75">68 personas (42.5%)</td>
-                    <td class="py-3.5 px-3 text-bf-dark/80">Seguro Vida, Savia & Respaldo</td>
-                    <td class="py-3.5 pl-3 text-right font-extrabold text-bf-forest">73%</td>
+                    <td class="py-3.5 px-3 text-bf-dark/80">Pediatría Maison de Santé & MAPFRE Vida con Retorno</td>
+                    <td class="py-3.5 pl-3 text-right font-extrabold text-bf-forest">75%</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
 
-          <!-- Estado de Onboarding y Customer Success -->
           <div class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-7 shadow-card border border-bf-forest/10 flex flex-col justify-between space-y-4">
             <div class="space-y-3">
               <span class="inline-block px-3 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-xs font-extrabold">
-                Acompañamiento Customer Success
+                Gestión Simplificada
               </span>
               <h2 class="font-display font-extrabold text-xl text-bf-dark">
-                Plan de Lanzamiento sin Fricción
+                De múltiples proveedores a 1 sola solución
               </h2>
               <p class="text-xs text-bf-dark/70 leading-relaxed">
-                Evita el abandono post-lanzamiento con campañas internas automatizadas para equipos híbridos:
+                RR.HH. deja de administrar contratos separados para gimnasios, seguros, telemedicina y descuentos:
               </p>
 
               <ul class="space-y-2.5 text-xs">
                 <li class="flex items-center justify-between bg-bf-cream p-3 rounded-xl">
-                  <span class="font-bold text-bf-dark">1. Descarga y activación App</span>
-                  <span class="px-2 py-0.5 rounded-full bg-bf-emerald text-bf-dark font-extrabold text-[10px]">Completado (91%)</span>
+                  <span class="font-bold text-bf-dark">1. Asignación automática por perfil</span>
+                  <span class="px-2 py-0.5 rounded-full bg-bf-emerald text-bf-dark font-extrabold text-[10px]">Activo (100%)</span>
                 </li>
                 <li class="flex items-center justify-between bg-bf-cream p-3 rounded-xl">
-                  <span class="font-bold text-bf-dark">2. Reto inter-áreas 10,000 pasos</span>
-                  <span class="px-2 py-0.5 rounded-full bg-bf-mintSoft text-bf-forest font-extrabold text-[10px]">En curso</span>
+                  <span class="font-bold text-bf-dark">2. Encuestas pulso & escucha continua</span>
+                  <span class="px-2 py-0.5 rounded-full bg-bf-mintSoft text-bf-forest font-extrabold text-[10px]">eNPS +38 pts</span>
                 </li>
                 <li class="flex items-center justify-between bg-bf-cream p-3 rounded-xl">
-                  <span class="font-bold text-bf-dark">3. Envío automático reporte ROI</span>
-                  <span class="px-2 py-0.5 rounded-full bg-bf-mintSoft text-bf-forest font-extrabold text-[10px]">Día 30 de cada mes</span>
+                  <span class="font-bold text-bf-dark">3. Reporte ejecutivo para Gerencia</span>
+                  <span class="px-2 py-0.5 rounded-full bg-bf-mintSoft text-bf-forest font-extrabold text-[10px]">Listo para descargar</span>
                 </li>
               </ul>
             </div>
 
             <button
-              onclick="showToast('Recordatorio de activación enviado a los 35 colaboradores pendientes.', 'success')"
+              onclick="showToast('Campaña personalizada enviada según etapa de vida a 35 colaboradores.', 'success')"
               class="w-full py-3 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs transition flex items-center justify-center gap-2"
             >
               <i data-lucide="send" class="w-3.5 h-3.5 text-bf-emerald"></i>
-              <span>Enviar recordatorio de activación (35 pendientes)</span>
+              <span>Activar recordatorio inteligente (35 pendientes)</span>
             </button>
           </div>
         </div>
@@ -1529,24 +1483,314 @@
        LÓGICA DE LA APLICACIÓN
   ====================================================================== -->
   <script>
-    // Estado global de la sesión
+    // Escenas panorámicas integradas + URLs fotográficas de alta disponibilidad
+    const STAY_SCENES = {
+      mancora: `
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
+          <defs>
+            <linearGradient id="skyMancora" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284C7"/>
+              <stop offset="55%" stop-color="#38BDF8"/>
+              <stop offset="100%" stop-color="#FDE68A"/>
+            </linearGradient>
+            <linearGradient id="seaMancora" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#0E7490"/>
+              <stop offset="50%" stop-color="#06B6D4"/>
+              <stop offset="100%" stop-color="#0284C7"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="125" fill="url(#skyMancora)"/>
+          <circle cx="315" cy="52" r="24" fill="#FEF08A" opacity="0.9"/>
+          <rect y="120" width="400" height="58" fill="url(#seaMancora)"/>
+          <path d="M0 142 Q100 135 200 142 T400 142" stroke="#E0F2FE" stroke-width="2.5" fill="none" opacity="0.8"/>
+          <path d="M0 156 Q90 150 180 156 T400 154" stroke="#FFFFFF" stroke-width="3" fill="none" opacity="0.85"/>
+          <path d="M0 172 Q130 162 260 170 T400 168 L400 220 L0 220 Z" fill="#F59E0B"/>
+          <path d="M0 178 Q130 168 260 176 T400 174 L400 220 L0 220 Z" fill="#FDE68A"/>
+          <!-- Palmera izquierda -->
+          <path d="M36 220 Q46 145 64 82" stroke="#78350F" stroke-width="7" stroke-linecap="round" fill="none"/>
+          <path d="M64 82 Q28 70 10 92" stroke="#15803D" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M64 82 Q44 52 24 62" stroke="#16A34A" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M64 82 Q88 54 114 68" stroke="#15803D" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <path d="M64 82 Q96 78 116 98" stroke="#22C55E" stroke-width="5" stroke-linecap="round" fill="none"/>
+          <!-- Tabla de surf en la arena -->
+          <ellipse cx="332" cy="182" rx="7" ry="26" transform="rotate(18 332 182)" fill="#EC4899" stroke="#FFFFFF" stroke-width="2"/>
+        </svg>
+      `,
+      vichayito: `
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
+          <defs>
+            <linearGradient id="skyVich" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0D9488"/>
+              <stop offset="50%" stop-color="#2DD4BF"/>
+              <stop offset="100%" stop-color="#BAE6FD"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="122" fill="url(#skyVich)"/>
+          <rect y="118" width="400" height="58" fill="#0891B2"/>
+          <path d="M0 138 Q120 132 240 138 T400 136" stroke="#A5F3FC" stroke-width="2.5" fill="none"/>
+          <path d="M0 168 L400 162 L400 220 L0 220 Z" fill="#FCD34D"/>
+          <!-- Glamping / Carpa frente al mar -->
+          <polygon points="155,172 205,112 255,172" fill="#FFFBEB" stroke="#D97706" stroke-width="2.5"/>
+          <polygon points="188,172 205,134 222,172" fill="#0D3B26"/>
+          <!-- Vela Kitesurf en el cielo -->
+          <path d="M295 44 Q320 28 345 44 Q320 52 295 44 Z" fill="#F43F5E"/>
+          <line x1="305" y1="47" x2="285" y2="128" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+          <line x1="335" y1="47" x2="285" y2="128" stroke="#FFFFFF" stroke-width="1" opacity="0.7"/>
+        </svg>
+      `,
+      paracas: `
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
+          <defs>
+            <linearGradient id="sunsetParacas" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7C2D12"/>
+              <stop offset="45%" stop-color="#EA580C"/>
+              <stop offset="85%" stop-color="#FBBF24"/>
+              <stop offset="100%" stop-color="#FEF08A"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="130" fill="url(#sunsetParacas)"/>
+          <circle cx="200" cy="112" r="32" fill="#FEF9C3" opacity="0.92"/>
+          <rect y="126" width="400" height="54" fill="#1E3A8A"/>
+          <ellipse cx="200" cy="146" rx="68" ry="8" fill="#FDBA74" opacity="0.55"/>
+          <path d="M0 174 Q140 166 280 174 T400 172 L400 220 L0 220 Z" fill="#D97706"/>
+          <!-- Acantilado Paracas -->
+          <polygon points="0,126 0,88 68,104 108,126" fill="#9A3412"/>
+        </svg>
+      `,
+      valleSagrado: `
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
+          <defs>
+            <linearGradient id="skyCusco" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0369A1"/>
+              <stop offset="100%" stop-color="#BAE6FD"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="135" fill="url(#skyCusco)"/>
+          <!-- Nubes blancas -->
+          <ellipse cx="95" cy="44" rx="36" ry="12" fill="#FFFFFF" opacity="0.85"/>
+          <ellipse cx="310" cy="38" rx="42" ry="13" fill="#FFFFFF" opacity="0.85"/>
+          <!-- Montañas Andinas -->
+          <polygon points="0,145 85,48 185,145" fill="#1E40AF"/>
+          <polygon points="85,48 64,74 82,70 96,78 106,71" fill="#FFFFFF"/>
+          <polygon points="120,145 235,38 355,145" fill="#1D4ED8"/>
+          <polygon points="235,38 212,66 232,62 248,70 258,63" fill="#FFFFFF"/>
+          <polygon points="270,145 365,64 400,98 400,145" fill="#1E3A8A"/>
+          <!-- Andenes verdes del Valle Sagrado -->
+          <path d="M0 135 Q120 122 240 134 T400 128 L400 220 L0 220 Z" fill="#15803D"/>
+          <path d="M0 156 Q140 144 280 155 T400 150 L400 220 L0 220 Z" fill="#16A34A"/>
+          <path d="M0 178 Q150 168 300 178 L400 174 L400 220 L0 220 Z" fill="#22C55E"/>
+          <!-- Lodge familiar andino -->
+          <rect x="276" y="146" width="52" height="28" rx="3" fill="#FEF3C7"/>
+          <polygon points="270,146 302,128 334,146" fill="#B45309"/>
+        </svg>
+      `,
+      puntaSal: `
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
+          <defs>
+            <linearGradient id="skyPunta" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0284C7"/>
+              <stop offset="100%" stop-color="#E0F2FE"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="118" fill="url(#skyPunta)"/>
+          <circle cx="72" cy="46" r="20" fill="#FDE047"/>
+          <rect y="114" width="400" height="46" fill="#06B6D4"/>
+          <rect y="158" width="400" height="62" fill="#FEF3C7"/>
+          <!-- Piscina familiar azul cristalina -->
+          <rect x="135" y="166" width="165" height="36" rx="10" fill="#38BDF8" stroke="#FFFFFF" stroke-width="3"/>
+          <!-- Sombrillas familiares -->
+          <path d="M85 162 Q105 142 125 162 Z" fill="#F97316"/>
+          <line x1="105" y1="162" x2="105" y2="188" stroke="#78350F" stroke-width="2.5"/>
+          <path d="M312 162 Q332 142 352 162 Z" fill="#10B981"/>
+          <line x1="332" y1="162" x2="332" y2="188" stroke="#78350F" stroke-width="2.5"/>
+        </svg>
+      `,
+      lunahuana: `
+        <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMid slice" class="absolute inset-0 w-full h-full">
+          <defs>
+            <linearGradient id="skyLuna" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#0EA5E9"/>
+              <stop offset="100%" stop-color="#DCFCE7"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="125" fill="url(#skyLuna)"/>
+          <!-- Cerros soleados del valle -->
+          <path d="M0 135 Q95 75 190 130 T400 115 L400 220 L0 220 Z" fill="#4D7C0F"/>
+          <path d="M0 155 Q130 118 260 152 T400 140 L400 220 L0 220 Z" fill="#65A30D"/>
+          <!-- Río Cañete -->
+          <path d="M120 220 Q180 175 235 150 Q275 135 315 128 L355 132 Q295 165 230 220 Z" fill="#38BDF8"/>
+          <!-- Puente colgante rural -->
+          <path d="M85 138 Q200 162 315 138" stroke="#92400E" stroke-width="4" fill="none"/>
+          <path d="M85 124 Q200 148 315 124" stroke="#B45309" stroke-width="2" fill="none"/>
+        </svg>
+      `
+    };
+
+    // Perfiles preconfigurados por etapa de vida
+    const PERSONAS = {
+      tammy: {
+        id: 'tammy',
+        name: 'Tammy',
+        age: 20,
+        email: 'tammy@mail.isil.pe',
+        stageKey: 'young',
+        shortRole: 'Sin hijos • Etapa Inicial',
+        stagePill: '20 años • Sin hijos',
+        headline: 'Beneficios diseñados para tu ritmo joven, energía y movimiento',
+        subheadline: 'Nada de seguros rígidos que no usas: activamos automáticamente tu pase Smart Fit multisede, descuentos diarios en Nike y escapadas con Betterfly Stay.',
+        stayDesc: 'Playas y escapadas de fin de semana con tus pasos',
+        lifeTwinDesc: 'Orientación preventiva y estrés 24/7',
+        cardSummary: 'Plan Joven Activo • Tammy (20)',
+        dependentsBadge: 'Titular individual',
+        flexibleBalance: 'S/ 1,480.00',
+        foodBalance: 'S/ 920.00',
+        foodLabel: 'Alimentación & Comercios',
+        lifeCover: 'S/ 45,000',
+        lifeLabel: 'Seguro Vida Individual',
+        lifeTwinMode: 'Preventivo & Estrés',
+        coins: 1450,
+        steps: 10450,
+        insightHtml: '<strong>Perfil activo: Tammy (20 años, sin hijos).</strong> Mostrando únicamente tus beneficios de Smart Fit Plan Black, Descuentos Nike y Betterfly Stay.',
+        stayCatalogSubtitle: 'Playas, surf y escapadas jóvenes recomendadas para Tammy (20 años).',
+        stayListings: [
+          {
+            discount: '20% OFF',
+            rating: '★ 4.97',
+            tag: 'PLAYA & SURF VIBES',
+            title: 'Playa Máncora — Surf & Beach Bungalow',
+            location: 'Máncora, Piura • 2 huéspedes',
+            oldPrice: 'S/ 390 / noche',
+            newPrice: 'S/ 312',
+            coins: 500,
+            coupon: 'BFLY-MANCORA20',
+            sceneKey: 'mancora',
+            imageUrl: 'https://images.pexels.com/photos/457882/pexels-photo-457882.jpeg?auto=compress&cs=tinysrgb&w=900'
+          },
+          {
+            discount: '20% OFF',
+            rating: '★ 4.94',
+            tag: 'GLAMPING & KITESURF',
+            title: 'Playa Vichayito — Glamping & Sunset',
+            location: 'Vichayito, Piura • 2 huéspedes',
+            oldPrice: 'S/ 420 / noche',
+            newPrice: 'S/ 336',
+            coins: 600,
+            coupon: 'BFLY-VICHAYITO20',
+            sceneKey: 'vichayito',
+            imageUrl: 'https://images.pexels.com/photos/1450353/pexels-photo-1450353.jpeg?auto=compress&cs=tinysrgb&w=900'
+          },
+          {
+            discount: '15% OFF',
+            rating: '★ 4.95',
+            tag: 'ESCAPADA FIN DE SEMANA',
+            title: 'Bahía de Paracas — Beach House & Pool',
+            location: 'Paracas, Ica • 2–3 huéspedes',
+            oldPrice: 'S/ 360 / noche',
+            newPrice: 'S/ 306',
+            coins: 400,
+            coupon: 'BFLY-PARACAS15',
+            sceneKey: 'paracas',
+            imageUrl: 'https://images.pexels.com/photos/1032650/pexels-photo-1032650.jpeg?auto=compress&cs=tinysrgb&w=900'
+          }
+        ],
+        quickPrompts: [
+          { label: '🏋️ Rutina Smart Fit + 10k pasos', text: '¿Cómo puedo complementar mis 10,450 pasos diarios con mi membresía Smart Fit?' },
+          { label: '🤕 Dolor de cabeza y fatiga visual', text: 'Tengo dolor de cabeza y fatiga visual tras estudiar y trabajar frente al computador' },
+          { label: '😴 Mejorar sueño y estrés', text: 'Quiero mejorar mi calidad de sueño y reducir el estrés diario' }
+        ]
+      },
+      valeria: {
+        id: 'valeria',
+        name: 'Valeria',
+        age: 40,
+        email: 'valeria.m@mail.isil.pe',
+        stageKey: 'family',
+        shortRole: 'Madre de 2 hijos • Familia',
+        stagePill: '40 años • Madre de 2 hijos',
+        headline: 'Protección integral para ti y tus hijos en una sola plataforma',
+        subheadline: 'Priorizamos pediatría 24/7 en Clínica Maison de Santé, Seguro de Vida con Retorno MAPFRE y atención médica preventiva con Life Twin IA.',
+        stayDesc: 'Lugares turísticos familiares en Airbnb con descuento',
+        lifeTwinDesc: 'Triaje pediátrico y salud familiar 24/7',
+        cardSummary: 'Plan Familiar Plus • Valeria (40)',
+        dependentsBadge: 'Titular + 2 hijos',
+        flexibleBalance: 'S/ 2,150.00',
+        foodBalance: 'S/ 1,350.00',
+        foodLabel: 'Supermercados & Hogar',
+        lifeCover: 'S/ 120,000',
+        lifeLabel: 'MAPFRE Vida con Retorno',
+        lifeTwinMode: 'Pediatría & Familia',
+        coins: 1850,
+        steps: 7820,
+        insightHtml: '<strong>Perfil activo: Valeria (40 años, madre de 2 hijos).</strong> Mostrando únicamente tus beneficios familiares: Clínica Maison de Santé (Pediatría), MAPFRE Seguro de Vida con Retorno y Life Twin Familiar.',
+        stayCatalogSubtitle: 'Lugares turísticos familiares con áreas verdes, piscina y actividades para niños.',
+        stayListings: [
+          {
+            discount: '20% OFF',
+            rating: '★ 4.98',
+            tag: 'TURISMO CULTURAL EN FAMILIA',
+            title: 'Valle Sagrado — Lodge Familiar & Jardines',
+            location: 'Urubamba, Cusco • 4 huéspedes (Niños bienvenidos)',
+            oldPrice: 'S/ 520 / noche',
+            newPrice: 'S/ 416',
+            coins: 600,
+            coupon: 'BFLY-VALLEFAM20',
+            sceneKey: 'valleSagrado',
+            imageUrl: 'https://images.pexels.com/photos/2356045/pexels-photo-2356045.jpeg?auto=compress&cs=tinysrgb&w=900'
+          },
+          {
+            discount: '20% OFF',
+            rating: '★ 4.95',
+            tag: 'PLAYA TRANQUILA & PISCINA',
+            title: 'Punta Sal — Resort Familiar & Club Niños',
+            location: 'Punta Sal, Tumbes • 4 huéspedes (Mar calmo)',
+            oldPrice: 'S/ 580 / noche',
+            newPrice: 'S/ 464',
+            coins: 700,
+            coupon: 'BFLY-PUNTASAL20',
+            sceneKey: 'puntaSal',
+            imageUrl: 'https://images.pexels.com/photos/258154/pexels-photo-258154.jpeg?auto=compress&cs=tinysrgb&w=900'
+          },
+          {
+            discount: '15% OFF',
+            rating: '★ 4.96',
+            tag: 'NATURALEZA Y AVENTURA FAMILIAR',
+            title: 'Lunahuaná — Casa de Campo & Río Cañete',
+            location: 'Lunahuaná, Cañete • 4–5 huéspedes',
+            oldPrice: 'S/ 440 / noche',
+            newPrice: 'S/ 374',
+            coins: 450,
+            coupon: 'BFLY-LUNAHUANA15',
+            sceneKey: 'lunahuana',
+            imageUrl: 'https://images.pexels.com/photos/1643389/pexels-photo-1643389.jpeg?auto=compress&cs=tinysrgb&w=900'
+          }
+        ],
+        quickPrompts: [
+          { label: '🤒 Triaje pediátrico: fiebre en niño', text: 'Mi hijo de 5 años tiene 38.2°C de fiebre desde esta tarde, ¿qué signos debo vigilar?' },
+          { label: '🩺 Chequeo preventivo mujer 40+', text: '¿Qué exámenes preventivos anuales me recomiendas a los 40 años?' },
+          { label: '🛡️ Cobertura MAPFRE Vida con Retorno', text: '¿Cómo funciona el beneficio de devolución en mi Seguro de Vida con Retorno MAPFRE?' }
+        ]
+      }
+    };
+
     const appState = {
       isLoggedIn: false,
-      role: 'collaborator', // 'collaborator' o 'company'
+      role: 'collaborator',
+      activePersonaId: 'tammy',
       userName: 'Tammy',
       userEmail: 'tammy@mail.isil.pe',
       betterCoins: 1450,
       stepsToday: 10450,
-      lastCoupon: 'BFLY-VALLE20-948',
+      lastCoupon: 'BFLY-MANCORA20-948',
       chatHistory: []
     };
 
     document.addEventListener('DOMContentLoaded', () => {
+      renderStayCatalog(PERSONAS.tammy);
       lucide.createIcons();
     });
 
     // -----------------------------------------------------------------------
-    // 1. GESTIÓN DE INICIO DE SESIÓN (EMPRESA VS COLABORADOR)
+    // 1. GESTIÓN DE INICIO DE SESIÓN Y PERFILES
     // -----------------------------------------------------------------------
     const loginForm = document.getElementById('login-form');
     const togglePasswordBtn = document.getElementById('toggle-password');
@@ -1578,9 +1822,17 @@
         tabCompany.classList.add('text-bf-dark/70');
 
         emailInput.value = 'tammy@mail.isil.pe';
-        roleHint.textContent = 'Perfil: Colaborador';
+        roleHint.textContent = 'Perfil: Etapa Inicial (20 años)';
       }
       document.getElementById('login-error').classList.add('hidden');
+    }
+
+    function quickPersonaLogin(personaId) {
+      const p = PERSONAS[personaId];
+      appState.activePersonaId = personaId;
+      document.getElementById('login-email').value = p.email;
+      document.getElementById('login-password').value = 'Betterfly2026!';
+      completeLogin(p.email, personaId);
     }
 
     function quickAccountLogin(email) {
@@ -1600,67 +1852,50 @@
         return;
       }
       errorBox.classList.add('hidden');
-      completeLogin(email);
+      const detectedPersona = email.toLowerCase().includes('valeria') ? 'valeria' : 'tammy';
+      completeLogin(email, detectedPersona);
     });
 
-    function completeLogin(email) {
+    function completeLogin(email, forcedPersonaId = 'tammy') {
       appState.isLoggedIn = true;
       appState.userEmail = email.toLowerCase();
 
-      // Determinar si el usuario corresponde a Empresa (RR.HH.) o Colaborador
       const isCompanyAccount =
         appState.userEmail === 'tmquijandriar@isil.pe' ||
         appState.userEmail.startsWith('tmquijandriar');
 
       appState.role = isCompanyAccount ? 'company' : 'collaborator';
 
-      // Nombre personalizado según usuario
-      if (isCompanyAccount) {
-        appState.userName = 'Gestión Humana (TM)';
-      } else if (appState.userEmail.startsWith('tammy')) {
-        appState.userName = 'Tammy';
-      } else {
-        const rawName = email.split('@')[0].split('.')[0];
-        appState.userName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
-      }
+      document.getElementById('view-login').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
 
-      // Actualizar interfaz superior y textos personalizados
-      document.getElementById('header-username').textContent = appState.userName;
-      document.getElementById('header-user-role-label').textContent = isCompanyAccount ? 'Empresa (RR.HH.)' : 'Colaborador';
-      document.getElementById('user-avatar-initials').textContent = isCompanyAccount ? 'RH' : appState.userName.slice(0, 2).toUpperCase();
-
-      document.getElementById('hero-username').textContent = appState.userName;
-      document.getElementById('hero-email-badge').textContent = appState.userEmail;
-      document.getElementById('chat-greeting-name').textContent = appState.userName;
-      document.getElementById('company-admin-email').textContent = appState.userEmail;
-
-      // Mostrar/Ocultar pills del header según el segmento
       const coinsPill = document.getElementById('header-coins-pill');
       const companyPill = document.getElementById('header-company-pill');
+
       if (isCompanyAccount) {
+        appState.userName = 'Gestión Humana (TM)';
+        document.getElementById('header-username').textContent = appState.userName;
+        document.getElementById('header-user-role-label').textContent = 'Empresa (RR.HH.)';
+        document.getElementById('user-avatar-initials').textContent = 'RH';
+        document.getElementById('company-admin-email').textContent = appState.userEmail;
+
         coinsPill.classList.add('hidden');
         companyPill.classList.remove('hidden');
         companyPill.classList.add('flex');
+
+        applyCollaboratorPersona('tammy', false);
+        navigateTo('company');
+        showToast(`Bienvenido al Panel de Analítica RR.HH. (${appState.userEmail})`, 'success');
       } else {
         coinsPill.classList.remove('hidden');
         companyPill.classList.add('hidden');
         companyPill.classList.remove('flex');
+
+        applyCollaboratorPersona(forcedPersonaId, false);
+        navigateTo('services');
+        const p = PERSONAS[forcedPersonaId];
+        showToast(`Perfil cargado: ${p.name} (${p.stagePill})`, 'success');
       }
-
-      // Cambiar de Login a App Shell
-      document.getElementById('view-login').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-
-      // Redirigir automáticamente a la vista correspondiente al segmento
-      navigateTo(isCompanyAccount ? 'company' : 'services');
-      updateCoinsUI();
-
-      showToast(
-        isCompanyAccount
-          ? `Bienvenido al Panel Ejecutivo RR.HH. (${appState.userEmail})`
-          : `¡Bienvenida a Betterfly, ${appState.userName}!`,
-        'success'
-      );
     }
 
     function logout() {
@@ -1671,7 +1906,170 @@
     }
 
     // -----------------------------------------------------------------------
-    // 2. NAVEGACIÓN ENTRE PANTALLAS (SERVICIOS, STAY, LIFE TWIN, EMPRESA)
+    // 2. CAMBIO DINÁMICO EXCLUSIVO ENTRE TAMMY (20 AÑOS) Y VALERIA (40 AÑOS)
+    // -----------------------------------------------------------------------
+    function switchCollaboratorPersona(personaId) {
+      applyCollaboratorPersona(personaId, true);
+    }
+
+    function applyCollaboratorPersona(personaId, notify = true) {
+      const p = PERSONAS[personaId] || PERSONAS.tammy;
+      appState.activePersonaId = p.id;
+      appState.userName = p.name;
+      appState.betterCoins = p.coins;
+      appState.stepsToday = p.steps;
+
+      // Botones del conmutador superior
+      const btnTammy = document.getElementById('persona-switch-tammy');
+      const btnValeria = document.getElementById('persona-switch-valeria');
+      if (p.id === 'tammy') {
+        btnTammy.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-bf-emerald text-bf-dark shadow-sm';
+        btnValeria.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white';
+      } else {
+        btnValeria.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-sky-300 text-sky-950 shadow-sm';
+        btnTammy.className = 'px-3.5 py-2 rounded-xl text-xs font-extrabold transition flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white';
+      }
+
+      // Header y Hero
+      if (appState.role !== 'company') {
+        document.getElementById('header-username').textContent = `${p.name} (${p.age})`;
+        document.getElementById('header-user-role-label').textContent = p.shortRole;
+        document.getElementById('user-avatar-initials').textContent = p.name.slice(0, 2).toUpperCase();
+      }
+
+      document.getElementById('hero-username').textContent = p.name;
+      document.getElementById('hero-stage-pill').textContent = p.stagePill;
+      document.getElementById('hero-headline').textContent = p.headline;
+      document.getElementById('hero-subheadline').textContent = p.subheadline;
+      document.getElementById('hero-stay-desc').textContent = p.stayDesc;
+      document.getElementById('hero-lifetwin-desc').textContent = p.lifeTwinDesc;
+
+      // Tarjeta virtual
+      document.getElementById('card-profile-summary').textContent = p.cardSummary;
+      document.getElementById('card-dependents-badge').textContent = p.dependentsBadge;
+      document.getElementById('card-flexible-balance').textContent = p.flexibleBalance;
+      document.getElementById('card-food-balance').textContent = p.foodBalance;
+      document.getElementById('card-food-label').textContent = p.foodLabel;
+      document.getElementById('card-life-cover').textContent = p.lifeCover;
+      document.getElementById('card-life-label').textContent = p.lifeLabel;
+      document.getElementById('card-stay-coins-mini').textContent = `${p.coins.toLocaleString('es-ES')} BC`;
+      document.getElementById('card-lifetwin-mode').textContent = p.lifeTwinMode;
+
+      // Banner insight
+      document.getElementById('lifestage-insight-text').innerHTML = p.insightHtml;
+
+      // Mostrar SOLO las tarjetas de la etapa activa
+      reorderBenefitCardsForStage(p.stageKey);
+      filterLifeStage(p.stageKey, false);
+
+      // Renderizar catálogo fotográfico de Betterfly Stay según el perfil
+      renderStayCatalog(p);
+
+      // Actualizar monedas y pasos en Stay
+      updateCoinsUI();
+
+      // Actualizar contexto y chat en Life Twin AI
+      document.getElementById('lifetwin-context-badge').textContent = `Contexto IA: ${p.name} (${p.stagePill})`;
+      renderLifeTwinContext(p);
+
+      lucide.createIcons();
+
+      if (notify) {
+        showToast(`Vista actualizada para ${p.name} (${p.stagePill})`, 'success');
+      }
+    }
+
+    function renderStayCatalog(persona) {
+      const subtitleEl = document.getElementById('stay-catalog-subtitle');
+      const gridEl = document.getElementById('stay-catalog-grid');
+      if (!gridEl) return;
+
+      if (subtitleEl) {
+        subtitleEl.textContent = persona.stayCatalogSubtitle;
+      }
+
+      gridEl.innerHTML = persona.stayListings
+        .map(
+          (item) => `
+          <div class="bg-white rounded-3xl overflow-hidden shadow-card border border-bf-forest/10 flex flex-col justify-between group hover:shadow-lg transition">
+            <div>
+              <div class="h-48 bg-bf-forest p-5 flex flex-col justify-between text-white relative overflow-hidden">
+                <!-- Escena panorámica integrada de respaldo inmediato -->
+                ${STAY_SCENES[item.sceneKey] || ''}
+                <!-- Fotografía real de alta resolución superpuesta -->
+                <img
+                  src="${item.imageUrl}"
+                  alt="${escapeHTML(item.title)}"
+                  loading="eager"
+                  onerror="this.style.display='none'"
+                  class="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/15"></div>
+
+                <div class="flex justify-between items-start relative z-10">
+                  <span class="px-3 py-1 rounded-full bg-bf-emerald text-bf-dark text-xs font-extrabold shadow-sm">${item.discount}</span>
+                  <span class="px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-sm text-xs font-bold">${item.rating}</span>
+                </div>
+
+                <div class="relative z-10">
+                  <p class="text-[11px] text-bf-emerald font-extrabold uppercase tracking-wide drop-shadow">${item.tag}</p>
+                  <h3 class="font-display font-extrabold text-lg leading-snug drop-shadow">${item.title}</h3>
+                </div>
+              </div>
+
+              <div class="p-5 space-y-2">
+                <p class="text-xs text-bf-dark/70 flex items-center gap-1.5 font-medium">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 text-bf-green shrink-0"></i>
+                  <span>${item.location}</span>
+                </p>
+                <div class="flex items-baseline justify-between pt-2">
+                  <div>
+                    <span class="text-xs line-through text-bf-dark/40">${item.oldPrice}</span>
+                    <p class="font-display font-extrabold text-xl text-bf-dark">${item.newPrice} <span class="text-xs font-normal text-bf-dark/60">/ noche</span></p>
+                  </div>
+                  <span class="text-xs font-extrabold text-bf-forest bg-bf-mintSoft px-2.5 py-1 rounded-lg">${item.coins} BC</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5">
+              <button
+                onclick="redeemStay('${item.title.replace(/'/g, "\\'")}', ${item.coins}, '${item.coupon}')"
+                class="w-full py-3 px-4 rounded-full bg-bf-dark hover:bg-bf-forest text-white font-bold text-xs transition flex items-center justify-center gap-2"
+              >
+                <i data-lucide="ticket" class="w-4 h-4 text-bf-emerald"></i>
+                <span>Canjear Estadía (${item.coins} BC)</span>
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    function reorderBenefitCardsForStage(preferredStage) {
+      const grid = document.getElementById('benefits-grid');
+      const cards = Array.from(grid.querySelectorAll('.benefit-card'));
+
+      cards.sort((a, b) => {
+        const aMatch = a.getAttribute('data-stage') === preferredStage ? 0 : 1;
+        const bMatch = b.getAttribute('data-stage') === preferredStage ? 0 : 1;
+        return aMatch - bMatch;
+      });
+
+      cards.forEach((card) => {
+        const isPreferred = card.getAttribute('data-stage') === preferredStage;
+        if (isPreferred) {
+          card.classList.add('ring-2', 'ring-bf-emerald/70');
+        } else {
+          card.classList.remove('ring-2', 'ring-bf-emerald/70');
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. NAVEGACIÓN ENTRE PANTALLAS
     // -----------------------------------------------------------------------
     function navigateTo(viewName) {
       const views = ['services', 'stay', 'lifetwin', 'company'];
@@ -1702,13 +2100,13 @@
     }
 
     // -----------------------------------------------------------------------
-    // 3. FILTRO POR ETAPA DE VIDA (COLABORADORES JÓVENES VS SENIOR/FAMILIA)
+    // 4. FILTRO POR ETAPA DE VIDA
     // -----------------------------------------------------------------------
-    function filterLifeStage(stage) {
+    function filterLifeStage(stage, updateBanner = true) {
       const buttons = {
         all: document.getElementById('filter-life-all'),
         young: document.getElementById('filter-life-young'),
-        senior: document.getElementById('filter-life-senior')
+        family: document.getElementById('filter-life-family')
       };
 
       Object.keys(buttons).forEach((key) => {
@@ -1721,16 +2119,18 @@
         }
       });
 
-      const insightText = document.getElementById('lifestage-insight-text');
-      if (stage === 'young') {
-        insightText.innerHTML =
-          '<strong>Perfil Joven (22–30 años):</strong> Priorizando beneficios inmediatos y digitales: descuentos en comercios, salud mental, fitness y escapadas en Betterfly Stay.';
-      } else if (stage === 'senior') {
-        insightText.innerHTML =
-          '<strong>Perfil Senior & Familia (35+ años):</strong> Priorizando protección familiar integral: seguro de vida dinámico, telemedicina pediátrica/general Savia y respaldo financiero.';
-      } else {
-        insightText.textContent =
-          'Mostrando el ecosistema completo: bienestar digital inmediato para perfiles jóvenes y protección familiar integral para perfiles senior.';
+      if (updateBanner) {
+        const insightText = document.getElementById('lifestage-insight-text');
+        if (stage === 'young') {
+          insightText.innerHTML =
+            '<strong>Filtro Etapa Joven (20–30 años):</strong> Mostrando beneficios inmediatos y digitales: Smart Fit Plan Black, descuentos Nike y Betterfly Stay.';
+        } else if (stage === 'family') {
+          insightText.innerHTML =
+            '<strong>Filtro Familia & Hijos (35+ años):</strong> Mostrando Clínica Maison de Santé (Pediatría), MAPFRE Seguro de Vida con Retorno y Life Twin Familiar.';
+        } else {
+          insightText.innerHTML =
+            '<strong>Vista Completa (6 beneficios):</strong> Mostrando tanto los beneficios de Etapa Joven como los de Familia & Hijos.';
+        }
       }
 
       const cards = document.querySelectorAll('.benefit-card');
@@ -1745,43 +2145,45 @@
     }
 
     // -----------------------------------------------------------------------
-    // 4. DESCARGA DE REPORTE MENSUAL ROI (PANEL EMPRESA RR.HH.)
+    // 5. DESCARGA DE REPORTE MENSUAL ROI (PANEL EMPRESA RR.HH.)
     // -----------------------------------------------------------------------
     function downloadHRReportCSV() {
       const csvContent = [
-        'Indicador,Valor Actual,Modelo Tradicional Anterior,Variacion',
-        'Total Colaboradores Planilla,160,160,0%',
-        'Tasa de Adopcion Activa,78.1% (125 usuarios),18.0% (29 usuarios),+60.1%',
-        'Uso Telemedicina Savia y Life Twin,45%,12%,+33%',
-        'Uso Salud Mental y Fitness,30%,6%,+24%',
+        'Indicador,Valor Actual (Betterfly),Modelo Generico Anterior,Impacto',
+        'Total Colaboradores Planilla,160,160,Base',
+        'Mayor Adopcion Activa,78.1% (125 usuarios),18.0% (29 usuarios),+60.1%',
+        'Adopcion Perfil Joven 20-28 anos (Tammy),84%,20%,+64%',
+        'Adopcion Perfil Familia 35+ con hijos (Valeria),75%,15%,+60%',
+        'Uso Pediatria Maison de Sante y MAPFRE Vida con Retorno,45%,12%,+33%',
+        'Uso Smart Fit y Salud Mental,30%,6%,+24%',
         'Uso Descuentos y Betterfly Stay,25%,0%,+25%',
-        'Activacion Perfil Joven (22-30 anos),82%,20%,+62%',
-        'Activacion Perfil Senior y Familia (35+ anos),73%,15%,+58%',
-        'Reduccion Rotacion Voluntaria,-24%,0%,-24%',
-        'Ahorro Anual Estimado en Rotacion,S/ 38400,S/ 0,+S/ 38400'
+        'Proveedores Consolidados,1 Plataforma Unificada,6 Proveedores Aislados,-83% carga operativa',
+        'Mas Retencion (Reduccion Rotacion),-24%,0%,-24%'
       ].join('\n');
 
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.setAttribute('href', url);
-      link.setAttribute('download', 'Reporte_ROI_Betterfly_RRHH_2026.csv');
+      link.setAttribute('download', 'Analitica_Bienestar_Personalizado_Betterfly_2026.csv');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
 
-      showToast('Reporte mensual de adopción y ROI descargado (.CSV)', 'success');
+      showToast('Reporte de Escucha y Analítica RR.HH. descargado (.CSV)', 'success');
     }
 
     // -----------------------------------------------------------------------
-    // 5. LÓGICA DE BETTERFLY STAY (SIMULADOR DE HÁBITOS Y CANJE AIRBNB)
+    // 6. LÓGICA DE BETTERFLY STAY
     // -----------------------------------------------------------------------
     function updateCoinsUI() {
       const formattedCoins = appState.betterCoins.toLocaleString('es-ES');
       document.getElementById('header-coins').textContent = formattedCoins;
       document.getElementById('stay-coins-display').textContent = formattedCoins;
       document.getElementById('stay-steps-count').textContent = appState.stepsToday.toLocaleString('es-ES');
+      const miniCoins = document.getElementById('card-stay-coins-mini');
+      if (miniCoins) miniCoins.textContent = `${formattedCoins} BC`;
 
       const pct = Math.min(100, Math.round((appState.betterCoins / 2000) * 100));
       document.getElementById('stay-progress-bar').style.width = `${pct}%`;
@@ -1821,7 +2223,7 @@
       document.getElementById('redeemed-coupon-code').textContent = randomCode;
       couponBox.classList.remove('hidden');
 
-      showToast(`¡Estadía "${stayName}" canjeada! Código Airbnb generado: ${randomCode}`, 'success');
+      showToast(`¡Estadía "${stayName}" canjeada! Código Airbnb: ${randomCode}`, 'success');
     }
 
     function copyCouponCode() {
@@ -1835,11 +2237,51 @@
     }
 
     // -----------------------------------------------------------------------
-    // 6. CHAT INTERACTIVO CON IA MÉDICA (BETTERFLY LIFE TWIN)
+    // 7. CHAT INTERACTIVO CON IA MÉDICA CONTEXTUAL (BETTERFLY LIFE TWIN)
     // -----------------------------------------------------------------------
     const chatForm = document.getElementById('chat-form');
     const chatInput = document.getElementById('chat-input');
     const chatMessages = document.getElementById('chat-messages');
+
+    function renderLifeTwinContext(persona) {
+      appState.chatHistory = [];
+      const isFamily = persona.id === 'valeria';
+
+      chatMessages.innerHTML = `
+        <div class="flex items-start gap-3 max-w-[90%]">
+          <div class="w-8 h-8 rounded-xl bg-bf-forest text-bf-emerald font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+            AI
+          </div>
+          <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-bf-forest/10 text-sm text-bf-dark space-y-2">
+            <p>
+              ¡Hola, <strong class="text-bf-forest">${persona.name}</strong>! He adaptado tu asistente <strong>Betterfly Life Twin</strong> a tu perfil (<span class="font-semibold text-bf-forest">${persona.stagePill}</span>).
+            </p>
+            <p class="text-xs text-bf-dark/75">
+              ${
+                isFamily
+                  ? 'Tienes habilitado <strong>triaje pediátrico 24/7 con Clínica Maison de Santé para tus 2 hijos</strong> y respaldo activo con <strong>MAPFRE Seguro de Vida con Retorno</strong>.'
+                  : `He sincronizado tus <strong>${persona.steps.toLocaleString('es-ES')} pasos</strong> de hoy y tu pase activo de <strong>Smart Fit Plan Black</strong> junto con descuentos diarios.`
+              }
+            </p>
+            <div class="pt-1 flex items-center gap-1.5 text-[11px] text-bf-green font-semibold">
+              <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+              <span>Orientación clínica personalizada por etapa de vida</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const bar = document.getElementById('quick-prompts-bar');
+      bar.innerHTML = `<span class="text-[11px] font-bold text-bf-dark/50 shrink-0">Sugerido para ${persona.name}:</span>`;
+      persona.quickPrompts.forEach((qp) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'shrink-0 px-3 py-1.5 rounded-full bg-bf-cream hover:bg-bf-mintSoft border border-bf-forest/15 text-xs font-semibold text-bf-forest transition';
+        btn.textContent = qp.label;
+        btn.onclick = () => sendQuickMedicalPrompt(qp.text);
+        bar.appendChild(btn);
+      });
+    }
 
     function sendQuickMedicalPrompt(promptText) {
       chatInput.value = promptText;
@@ -1854,16 +2296,10 @@
     });
 
     function resetMedicalChat() {
-      appState.chatHistory = [];
-      chatMessages.innerHTML = `
-        <div class="flex items-start gap-3 max-w-[90%]">
-          <div class="w-8 h-8 rounded-xl bg-bf-forest text-bf-emerald font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
-          <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-bf-forest/10 text-sm text-bf-dark space-y-2">
-            <p>Consulta reiniciada, <strong>${appState.userName}</strong>. Estoy listo para analizar tus parámetros de salud, síntomas o activar tus beneficios médicos en Savia.</p>
-          </div>
-        </div>
-      `;
-      showToast('Nueva sesión médica iniciada', 'info');
+      const p = PERSONAS[appState.activePersonaId];
+      renderLifeTwinContext(p);
+      lucide.createIcons();
+      showToast('Consulta médica reiniciada según tu perfil', 'info');
     }
 
     async function handleSendMedicalMessage(userText) {
@@ -1905,7 +2341,7 @@
       wrapper.innerHTML = `
         <div class="w-8 h-8 rounded-xl bg-bf-forest text-bf-emerald font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">AI</div>
         <div class="bg-white rounded-2xl rounded-tl-none px-4 py-3 shadow-sm border border-bf-forest/10 flex items-center gap-2">
-          <span class="text-xs font-semibold text-bf-forest">Life Twin está analizando tus parámetros</span>
+          <span class="text-xs font-semibold text-bf-forest">Life Twin está analizando el perfil de ${appState.userName}</span>
           <span class="flex gap-1">
             <span class="w-1.5 h-1.5 rounded-full bg-bf-green typing-dot"></span>
             <span class="w-1.5 h-1.5 rounded-full bg-bf-green typing-dot"></span>
@@ -1924,6 +2360,9 @@
     }
 
     function appendAIBubble(markdownText) {
+      const isFamily = appState.activePersonaId === 'valeria';
+      const ctaLabel = isFamily ? 'Agendar Pediatría en Clínica Maison de Santé' : 'Agendar consulta preventiva';
+
       const wrapper = document.createElement('div');
       wrapper.className = 'flex items-start gap-3 max-w-[92%] view-enter';
       wrapper.innerHTML = `
@@ -1933,12 +2372,12 @@
         <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm border border-bf-forest/10 text-sm text-bf-dark space-y-2.5 leading-relaxed">
           ${formatMedicalResponse(markdownText)}
           <div class="pt-2 border-t border-bf-forest/10 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] font-semibold text-bf-forest/70">Plan ajustado a tus hábitos Betterfly</span>
+            <span class="text-[11px] font-semibold text-bf-forest/70">Todo integrado en tu plan Betterfly</span>
             <button
-              onclick="showToast('Videoconsulta médica en Savia agendada para hoy. Revisa tu correo.', 'success')"
+              onclick="showToast('Cita pediátrica agendada en Clínica Maison de Santé sin costo adicional.', 'success')"
               class="px-3 py-1 rounded-full bg-bf-mintSoft hover:bg-bf-emerald text-bf-forest font-extrabold text-[11px] transition flex items-center gap-1"
             >
-              <span>Agendar médico en Savia</span>
+              <span>${ctaLabel}</span>
               <span>→</span>
             </button>
           </div>
@@ -1951,13 +2390,14 @@
     async function queryGeminiMedicalAI(userPrompt) {
       const apiKey = "";
       const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const p = PERSONAS[appState.activePersonaId];
 
-      const systemInstruction = `Eres "Betterfly Life Twin", un gemelo digital de bienestar e inteligencia artificial especializada en medicina preventiva, salud ocupacional y hábitos saludables dentro de la plataforma corporativa Betterfly.
-      El usuario se llama ${appState.userName}, hoy lleva ${appState.stepsToday} pasos registrados y tiene ${appState.betterCoins} BetterCoins.
-      Responde siempre en español con tono empático, profesional, claro y estructurado en 3 bloques cortos:
-      1) Orientación Clínica Preventiva (posibles causas comunes y preguntas de triaje).
-      2) Plan de Acción y Hábitos (medidas prácticas inmediatas).
-      3) Signos de Alarma y Beneficio Betterfly (cuándo acudir a urgencias y cómo aprovechar telemedicina Savia o Headspace).
+      const systemInstruction = `Eres "Betterfly Life Twin", un gemelo digital de bienestar e inteligencia artificial especializada en medicina preventiva dentro de la plataforma corporativa Betterfly.
+      El usuario activo es ${p.name} (${p.stagePill}), lleva ${appState.stepsToday} pasos registrados y tiene ${appState.betterCoins} BetterCoins.
+      Responde siempre en español con tono empático, profesional y estructurado en 3 bloques cortos:
+      1) Orientación Clínica Preventiva (adaptada a su edad y si tiene hijos o no).
+      2) Plan de Acción Inmediato (medidas prácticas).
+      3) Signos de Alarma y Beneficio Betterfly (Smart Fit para jóvenes; Clínica Maison de Santé Pediatría y MAPFRE Seguro de Vida con Retorno para familias).
       Sé conciso (máximo 160 palabras) y usa viñetas claras.`;
 
       appState.chatHistory.push({ role: 'user', parts: [{ text: userPrompt }] });
@@ -1969,7 +2409,7 @@
         }
       };
 
-      const delays = [1000, 2000, 4000];
+      const delays = [1000, 2000];
       for (let attempt = 0; attempt <= delays.length; attempt++) {
         try {
           const response = await fetch(apiUrl, {
@@ -1995,6 +2435,43 @@
 
     function generateStructuredMedicalFallback(query) {
       const q = query.toLowerCase();
+      if (q.includes('smart fit') || q.includes('pasos')) {
+        return `**1. Balance Físico Activo (Tammy • 20 años):**
+Con **${appState.stepsToday.toLocaleString('es-ES')} pasos** acumulados hoy mantienes una excelente base cardiovascular.
+
+**2. Plan de Acción en Smart Fit:**
+• Combina 3 sesiones semanales de fuerza (45 min) en tu sede **Smart Fit** más cercana con estiramientos post-entreno.
+• Hidrátate antes y después de entrenar para optimizar tu recuperación muscular.
+
+**3. Recompensa Betterfly:**
+Cada ingreso registrado en Smart Fit suma **+400 BetterCoins semanales** hacia tus escapadas en **Betterfly Stay**.`;
+      }
+
+      if (q.includes('hijo') || q.includes('fiebre') || q.includes('pedi') || q.includes('maison')) {
+        return `**1. Triaje Pediátrico Preventivo (38.2°C):**
+En un niño de 5 años, una temperatura de 38.2°C suele corresponder a una respuesta inmune ante cuadros virales respiratorios o digestivos leves.
+
+**2. Plan de Acción en Casa:**
+• Mantén hidratación fraccionada frecuente (agua, suero oral o caldos suaves) y ropa ligera.
+• Controla la temperatura cada 2–3 horas sin abrigarlo en exceso.
+• Evita automedicar antibióticos sin valoración médica.
+
+**3. Signos de Alarma y Beneficio Familiar:**
+Si presenta decaimiento marcado, dificultad para respirar o fiebre > 39°C persistente, acude a urgencias. Puedes conectar ahora con un **pediatra de Clínica Maison de Santé** incluido en tu plan familiar.`;
+      }
+
+      if (q.includes('mapfre') || q.includes('retorno') || q.includes('póliza')) {
+        return `**1. Respaldo Patrimonial Familiar (MAPFRE):**
+Tu plan incluye **MAPFRE Seguro de Vida con Retorno** con cobertura familiar de hasta **S/ 120,000** para tus 2 hijos.
+
+**2. Beneficio de Devolución:**
+• Si al finalizar el plazo contratado no se activa el siniestro, recuperas hasta el **100% de tus aportes acumulados** como fondo educativo o familiar.
+• Incluye asistencia funeraria y cobertura por invalidez sin trámites adicionales.
+
+**3. Gestión en 1 Clic:**
+Tus beneficiarios ya están registrados automáticamente desde tu perfil Betterfly.`;
+      }
+
       if (q.includes('cabeza') || q.includes('visual') || q.includes('pantalla')) {
         return `**1. Orientación Clínica Preventiva:**
 La cefalea tensional junto con fatiga visual suele asociarse a exposición prolongada a pantallas, tensión cervical o deshidratación leve.
@@ -2002,46 +2479,43 @@ La cefalea tensional junto con fatiga visual suele asociarse a exposición prolo
 **2. Plan de Acción Inmediato:**
 • Aplica la regla **20-20-20**: cada 20 minutos, mira un objeto a 6 metros durante 20 segundos.
 • Hidrátate con 1-2 vasos de agua y realiza estiramientos suaves de cuello.
-• Reduce el brillo de tu monitor y evita automedicarte sin evaluación.
 
 **3. Signos de Alarma y Beneficio Betterfly:**
-Si el dolor es súbito muy intenso, se acompaña de fiebre, visión doble o rigidez de nuca, acude a urgencias. Puedes iniciar ahora mismo una videoconsulta con un médico general en **Savia**.`;
+Si el dolor es súbito muy intenso o se acompaña de fiebre o visión doble, acude a urgencias.`;
       }
 
       if (q.includes('sueño') || q.includes('estrés') || q.includes('dormir')) {
         return `**1. Orientación Clínica Preventiva:**
-El estrés sostenido eleva el cortisol nocturno, fragmentando la arquitectura del sueño profundo y reduciendo tu recuperación física.
+El estrés sostenido eleva el cortisol nocturno, fragmentando el sueño profundo y reduciendo tu recuperación física y mental.
 
 **2. Plan de Acción Inmediato:**
-• Desconecta pantallas 45 minutos antes de acostarte y mantén tu habitación fresca y oscura.
-• Realiza 10 minutos de respiración guiada antes de dormir (activa tu beneficio gratuito en **Headspace**).
-• Evita cafeína después de las 15:00 hrs.
+• Desconecta pantallas 45 minutos antes de acostarte.
+• Realiza 10 minutos de respiración guiada o actividad física moderada en **Smart Fit** durante la tarde.
 
-**3. Beneficio Betterfly Activado:**
-Te sugiero registrar tu descanso esta semana para sumar **+150 BetterCoins** hacia tu próxima escapada en **Betterfly Stay**.`;
+**3. Beneficio Activado:**
+Registra tu descanso esta semana para sumar **+150 BetterCoins** hacia tu próxima escapada en **Betterfly Stay**.`;
       }
 
-      if (q.includes('chequeo') || q.includes('colesterol') || q.includes('glucosa')) {
-        return `**1. Orientación Clínica Preventiva:**
-En un perfil metabólico preventivo adulto, se busca mantener glucosa en ayunas < 100 mg/dL, colesterol LDL < 100-130 mg/dL y triglicéridos < 150 mg/dL según riesgo cardiovascular.
+      if (q.includes('40') || q.includes('chequeo')) {
+        return `**1. Plan Preventivo Personalizado (40+ y Familia):**
+A partir de los 40 años se recomienda control anual de perfil lipídico, glucosa en ayunas, hemograma completo, control ginecológico preventivo y evaluación metabólica.
 
-**2. Plan de Acción y Hábitos:**
-• Tus **${appState.stepsToday.toLocaleString('es-ES')} pasos** diarios son un excelente factor protector metabólico.
-• Prioriza fibra soluble, grasas saludables (aceite de oliva, frutos secos) y reduce azúcares refinados.
+**2. Recomendación Práctica:**
+• Agenda tu chequeo preventivo y el control pediátrico de tus hijos en **Clínica Maison de Santé** con cobertura preferente.
 
 **3. Siguiente Paso:**
-Comparte tus valores exactos aquí o agenda una revisión de analíticas con un internista en **Savia** sin costo adicional.`;
+Puedes solicitar tu cita preventiva hoy mismo desde el botón inferior.`;
       }
 
-      return `**1. Análisis de tu Gemelo Digital:**
-He recibido tu consulta: *"${query}"*. Para darte una orientación médica más precisa, cuéntame desde cuándo presentas este síntoma y si tienes antecedentes relevantes.
+      return `**1. Análisis de tu Gemelo Digital (${appState.userName}):**
+He recibido tu consulta: *"${query}"*. Para afinar la orientación según tu perfil (${PERSONAS[appState.activePersonaId].stagePill}), cuéntame desde cuándo ocurre y si hay otros síntomas asociados.
 
 **2. Recomendación Preventiva:**
-• Mantén una hidratación adecuada y pausas activas cada 90 minutos.
-• Continúa con tu racha saludable de **${appState.stepsToday.toLocaleString('es-ES')} pasos** hoy.
+• Mantén hidratación constante y pausas activas cada 90 minutos.
+• Continúa sumando actividad diaria (llevas **${appState.stepsToday.toLocaleString('es-ES')} pasos**).
 
 **3. Atención Médica Directa:**
-Si presentas dolor agudo, fiebre alta o dificultad respiratoria, acude a urgencias. De lo contrario, puedes conectarte en menos de 10 minutos con un médico en **Savia** desde el botón inferior.`;
+Ante dolor agudo, fiebre alta o dificultad respiratoria, acude a urgencias o agenda atención prioritaria en **Clínica Maison de Santé**.`;
     }
 
     function formatMedicalResponse(text) {
@@ -2061,7 +2535,7 @@ Si presentas dolor agudo, fiebre alta o dificultad respiratoria, acude a urgenci
     }
 
     // -----------------------------------------------------------------------
-    // 7. SISTEMA DE NOTIFICACIONES TOAST
+    // 8. SISTEMA DE NOTIFICACIONES TOAST
     // -----------------------------------------------------------------------
     function showToast(message, type = 'success') {
       const container = document.getElementById('toast-container');
