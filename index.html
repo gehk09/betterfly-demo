@@ -861,6 +861,215 @@
             </button>
           </div>
         </div>
+
+        <!-- ===============================================================
+             ENCUESTA RÁPIDA: ¿CÓMO FUE TU EXPERIENCIA? (FEEDBACK 360°)
+        ================================================================ -->
+        <div id="experience-survey-wrapper" class="mt-10">
+          <!-- Tarjeta compacta tipo banner (igual a la vista previa móvil) -->
+          <div
+            id="survey-collapsed-card"
+            onclick="toggleExperienceSurvey(true)"
+            class="cursor-pointer bg-white hover:bg-bf-mintSoft/40 rounded-3xl p-5 sm:p-6 shadow-card border border-bf-forest/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition group"
+          >
+            <div class="flex items-center gap-4">
+              <div class="w-12 h-12 rounded-2xl bg-bf-mintSoft text-bf-green flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                <i data-lucide="message-square-plus" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <h3 class="font-display font-extrabold text-lg sm:text-xl text-bf-dark">
+                    ¿Cómo fue tu experiencia?
+                  </h3>
+                  <span class="px-2.5 py-0.5 rounded-full bg-bf-emerald text-bf-dark text-[11px] font-extrabold">
+                    +50 BetterCoins
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-bf-dark/70 mt-0.5">
+                  Encuesta breve • Feedback 360° para seguir personalizando tus beneficios
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="self-start sm:self-center px-5 py-2.5 rounded-full bg-bf-dark group-hover:bg-bf-forest text-white font-bold text-xs transition flex items-center gap-2 shrink-0"
+            >
+              <span>Responder encuesta</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-bf-emerald"></i>
+            </button>
+          </div>
+
+          <!-- Formulario desplegable de 3 pasos: Cuéntanos tu experiencia -->
+          <div
+            id="survey-expanded-panel"
+            class="hidden bg-white rounded-[2rem] p-6 sm:p-8 shadow-card border border-bf-green/30 space-y-6 view-enter"
+          >
+            <!-- Cabecera y barra de progreso -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onclick="toggleExperienceSurvey(false)"
+                    title="Contraer encuesta"
+                    class="w-9 h-9 rounded-xl bg-bf-cream hover:bg-bf-mintSoft text-bf-dark flex items-center justify-center border border-bf-forest/10 transition"
+                  >
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                  </button>
+                  <div>
+                    <h3 class="font-display font-extrabold text-xl sm:text-2xl text-bf-dark">
+                      Cuéntanos tu experiencia
+                    </h3>
+                    <p class="text-xs font-medium text-bf-dark/60">
+                      Encuesta breve · Feedback 360°
+                    </p>
+                  </div>
+                </div>
+
+                <span id="survey-step-badge" class="px-3 py-1 rounded-full bg-bf-mintSoft text-bf-forest text-xs font-extrabold">
+                  0 / 3 completado
+                </span>
+              </div>
+
+              <!-- Barra de progreso -->
+              <div class="w-full h-2 bg-bf-cream rounded-full overflow-hidden border border-bf-forest/10">
+                <div
+                  id="survey-progress-bar"
+                  class="h-full bg-gradient-to-r from-bf-green to-bf-emerald rounded-full transition-all duration-300"
+                  style="width: 15%"
+                ></div>
+              </div>
+            </div>
+
+            <form id="experience-survey-form" class="space-y-5" novalidate>
+              <!-- Pregunta 1: Nivel de satisfacción -->
+              <div class="bg-bf-cream/70 rounded-2xl p-4 sm:p-5 border border-bf-forest/10 space-y-3">
+                <label class="block font-display font-extrabold text-sm sm:text-base text-bf-dark">
+                  1. ¿Qué tan satisfecho estás con Betterfly?
+                </label>
+
+                <div class="grid grid-cols-5 gap-2 sm:gap-3" id="survey-satisfaction-options">
+                  <button
+                    type="button"
+                    data-value="Muy insatisfecho"
+                    onclick="selectSurveySatisfaction(this)"
+                    class="survey-emoji-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white border border-bf-forest/10 hover:border-bf-green transition text-center"
+                  >
+                    <span class="text-2xl sm:text-3xl mb-1">😠</span>
+                    <span class="text-[10px] sm:text-xs font-semibold text-bf-dark/75 leading-tight">Muy insatisfecho</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-value="Insatisfecho"
+                    onclick="selectSurveySatisfaction(this)"
+                    class="survey-emoji-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white border border-bf-forest/10 hover:border-bf-green transition text-center"
+                  >
+                    <span class="text-2xl sm:text-3xl mb-1">🙁</span>
+                    <span class="text-[10px] sm:text-xs font-semibold text-bf-dark/75 leading-tight">Insatisfecho</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-value="Neutral"
+                    onclick="selectSurveySatisfaction(this)"
+                    class="survey-emoji-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white border border-bf-forest/10 hover:border-bf-green transition text-center"
+                  >
+                    <span class="text-2xl sm:text-3xl mb-1">😐</span>
+                    <span class="text-[10px] sm:text-xs font-semibold text-bf-dark/75 leading-tight">Neutral</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-value="Satisfecho"
+                    onclick="selectSurveySatisfaction(this)"
+                    class="survey-emoji-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white border border-bf-forest/10 hover:border-bf-green transition text-center"
+                  >
+                    <span class="text-2xl sm:text-3xl mb-1">😊</span>
+                    <span class="text-[10px] sm:text-xs font-semibold text-bf-dark/75 leading-tight">Satisfecho</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    data-value="Muy satisfecho"
+                    onclick="selectSurveySatisfaction(this)"
+                    class="survey-emoji-btn flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-2xl bg-white border border-bf-forest/10 hover:border-bf-green transition text-center"
+                  >
+                    <span class="text-2xl sm:text-3xl mb-1">😍</span>
+                    <span class="text-[10px] sm:text-xs font-semibold text-bf-dark/75 leading-tight">Muy satisfecho</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Pregunta 2: Aspecto a mejorar -->
+              <div class="bg-bf-cream/70 rounded-2xl p-4 sm:p-5 border border-bf-forest/10 space-y-3">
+                <label class="block font-display font-extrabold text-sm sm:text-base text-bf-dark">
+                  2. ¿Qué aspecto deberíamos mejorar?
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-bf-forest/10 hover:border-bf-green cursor-pointer transition">
+                    <input type="radio" name="survey-aspect" value="Variedad de beneficios" onchange="updateSurveyProgress()" class="w-4 h-4 accent-[#14B866]" />
+                    <span class="text-xs sm:text-sm font-medium text-bf-dark">Variedad de beneficios</span>
+                  </label>
+
+                  <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-bf-forest/10 hover:border-bf-green cursor-pointer transition">
+                    <input type="radio" name="survey-aspect" value="Experiencia y facilidad de uso" onchange="updateSurveyProgress()" class="w-4 h-4 accent-[#14B866]" />
+                    <span class="text-xs sm:text-sm font-medium text-bf-dark">Experiencia y facilidad de uso</span>
+                  </label>
+
+                  <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-bf-forest/10 hover:border-bf-green cursor-pointer transition">
+                    <input type="radio" name="survey-aspect" value="Gimnasios y aliados" onchange="updateSurveyProgress()" class="w-4 h-4 accent-[#14B866]" />
+                    <span class="text-xs sm:text-sm font-medium text-bf-dark">Gimnasios y aliados</span>
+                  </label>
+
+                  <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-bf-forest/10 hover:border-bf-green cursor-pointer transition">
+                    <input type="radio" name="survey-aspect" value="Atención al cliente" onchange="updateSurveyProgress()" class="w-4 h-4 accent-[#14B866]" />
+                    <span class="text-xs sm:text-sm font-medium text-bf-dark">Atención al cliente</span>
+                  </label>
+
+                  <label class="flex items-center gap-3 p-3.5 rounded-2xl bg-white border border-bf-forest/10 hover:border-bf-green cursor-pointer transition sm:col-span-2">
+                    <input type="radio" name="survey-aspect" value="Comunicación" onchange="updateSurveyProgress()" class="w-4 h-4 accent-[#14B866]" />
+                    <span class="text-xs sm:text-sm font-medium text-bf-dark">Comunicación</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Pregunta 3: Sugerencia abierta -->
+              <div class="bg-bf-cream/70 rounded-2xl p-4 sm:p-5 border border-bf-forest/10 space-y-2.5">
+                <label for="survey-suggestion" class="block font-display font-extrabold text-sm sm:text-base text-bf-dark">
+                  3. ¿Qué te gustaría que mejoráramos?
+                </label>
+                <textarea
+                  id="survey-suggestion"
+                  rows="3"
+                  oninput="updateSurveyProgress()"
+                  placeholder="Escribe tu sugerencia (opcional)"
+                  class="w-full p-3.5 rounded-2xl bg-white border border-bf-forest/15 text-xs sm:text-sm text-bf-dark focus:outline-none focus:ring-2 focus:ring-bf-emerald transition resize-none"
+                ></textarea>
+              </div>
+
+              <!-- Botones de acción -->
+              <div class="flex flex-col sm:flex-row items-center justify-end gap-3 pt-1">
+                <button
+                  type="button"
+                  onclick="toggleExperienceSurvey(false)"
+                  class="w-full sm:w-auto px-5 py-3 rounded-full border border-bf-forest/15 text-bf-dark/75 hover:text-bf-dark font-bold text-xs transition"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-bf-emerald hover:bg-bf-emeraldHover text-bf-dark font-extrabold text-xs sm:text-sm shadow-glow transition flex items-center justify-center gap-2"
+                >
+                  <span>Enviar feedback (+50 BC)</span>
+                  <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       </section>
     </main>
 
@@ -2555,6 +2764,86 @@ Ante dolor agudo, fiebre alta o dificultad respiratoria, acude a urgencias o age
       setTimeout(() => {
         if (toast.parentElement) toast.remove();
       }, 4200);
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. LÓGICA DE ENCUESTA FEEDBACK 360° (CUÉNTANOS TU EXPERIENCIA)
+    // -----------------------------------------------------------------------
+    let selectedSatisfaction = '';
+
+    function toggleExperienceSurvey(open) {
+      const collapsed = document.getElementById('survey-collapsed-card');
+      const expanded = document.getElementById('survey-expanded-panel');
+      if (!collapsed || !expanded) return;
+
+      if (open) {
+        collapsed.classList.add('hidden');
+        expanded.classList.remove('hidden');
+      } else {
+        expanded.classList.add('hidden');
+        collapsed.classList.remove('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    function selectSurveySatisfaction(btn) {
+      selectedSatisfaction = btn.getAttribute('data-value');
+      document.querySelectorAll('.survey-emoji-btn').forEach((el) => {
+        el.classList.remove('bg-bf-mintSoft', 'border-bf-green', 'ring-2', 'ring-bf-emerald');
+        el.classList.add('bg-white', 'border-bf-forest/10');
+      });
+      btn.classList.remove('bg-white', 'border-bf-forest/10');
+      btn.classList.add('bg-bf-mintSoft', 'border-bf-green', 'ring-2', 'ring-bf-emerald');
+      updateSurveyProgress();
+    }
+
+    function updateSurveyProgress() {
+      const aspectChecked = document.querySelector('input[name="survey-aspect"]:checked');
+      const suggestionText = document.getElementById('survey-suggestion')?.value.trim() || '';
+
+      let completed = 0;
+      if (selectedSatisfaction) completed++;
+      if (aspectChecked) completed++;
+      if (suggestionText.length > 0) completed++;
+
+      const pct = completed === 0 ? 15 : Math.round((completed / 3) * 100);
+      const bar = document.getElementById('survey-progress-bar');
+      const badge = document.getElementById('survey-step-badge');
+
+      if (bar) bar.style.width = `${pct}%`;
+      if (badge) badge.textContent = `${completed} / 3 completado`;
+    }
+
+    const experienceSurveyForm = document.getElementById('experience-survey-form');
+    if (experienceSurveyForm) {
+      experienceSurveyForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const aspectChecked = document.querySelector('input[name="survey-aspect"]:checked');
+
+        if (!selectedSatisfaction || !aspectChecked) {
+          showToast('Selecciona tu nivel de satisfacción y un aspecto a mejorar.', 'error');
+          return;
+        }
+
+        // Sumar +50 BetterCoins al colaborador activo
+        appState.betterCoins += 50;
+        updateCoinsUI();
+
+        showToast(
+          `¡Gracias, ${appState.userName}! Feedback enviado (${selectedSatisfaction} • ${aspectChecked.value}). +50 BetterCoins`,
+          'success'
+        );
+
+        // Reiniciar y contraer encuesta
+        selectedSatisfaction = '';
+        experienceSurveyForm.reset();
+        document.querySelectorAll('.survey-emoji-btn').forEach((el) => {
+          el.classList.remove('bg-bf-mintSoft', 'border-bf-green', 'ring-2', 'ring-bf-emerald');
+          el.classList.add('bg-white', 'border-bf-forest/10');
+        });
+        updateSurveyProgress();
+        toggleExperienceSurvey(false);
+      });
     }
   </script>
 </body>
